@@ -10,6 +10,7 @@ import (
 
 type Querier interface {
 	CreateCredential(ctx context.Context, arg CreateCredentialParams) (Credential, error)
+	ExistsCredentialByEmail(ctx context.Context, emailID string) (bool, error)
 }
 
 var _ Querier = (*Queries)(nil)

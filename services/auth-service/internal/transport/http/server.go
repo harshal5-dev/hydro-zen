@@ -35,5 +35,6 @@ func (server *Server) Start() error {
 func (server *Server) configureModules() {
 	server.modules = []RouteModule{
 		newSystemModule(server.healthCheck),
+		newAuthModule(server.container.Handlers.AuthHandler),
 	}
 }

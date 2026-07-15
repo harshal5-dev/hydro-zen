@@ -13,7 +13,7 @@ import (
 
 type Credential struct {
 	ID           uuid.UUID          `json:"id"`
-	Email        string             `json:"email"`
+	EmailID      string             `json:"email_id"`
 	PasswordHash string             `json:"password_hash"`
 	Status       string             `json:"status"`
 	LastLoginAt  pgtype.Timestamptz `json:"last_login_at"`

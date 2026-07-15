@@ -10,22 +10,22 @@ import (
 )
 
 const createCredential = `-- name: CreateCredential :one
-INSERT INTO credentials (email, password_hash)
+INSERT INTO credentials (email_id, password_hash)
 VALUES ($1, $2)
-RETURNING id, email, password_hash, status, last_login_at, created_at, updated_at
+RETURNING id, email_id, password_hash, status, last_login_at, created_at, updated_at
 `
 
 type CreateCredentialParams struct {
-	Email        string `json:"email"`
+	EmailID      string `json:"email_id"`
 	PasswordHash string `json:"password_hash"`
 }
 
 func (q *Queries) CreateCredential(ctx context.Context, arg CreateCredentialParams) (Credential, error) {
-	row := q.db.QueryRow(ctx, createCredential, arg.Email, arg.PasswordHash)
+	row := q.db.QueryRow(ctx, createCredential, arg.EmailID, arg.PasswordHash)
 	var i Credential
 	err := row.Scan(
 		&i.ID,
-		&i.Email,
+		&i.EmailID,
 		&i.PasswordHash,
 		&i.Status,
 		&i.LastLoginAt,
@@ -33,4 +33,15 @@ func (q *Queries) CreateCredential(ctx context.Context, arg CreateCredentialPara
 		&i.UpdatedAt,
 	)
 	return i, err
+}
+
+const existsCredentialByEmail = `-- name: ExistsCredentialByEmail :one
+SELECT EXISTS(SELECT 1 FROM credentials WHERE email_id = $1)
+`
+
+func (q *Queries) ExistsCredentialByEmail(ctx context.Context, emailID string) (bool, error) {
+	row := q.db.QueryRow(ctx, existsCredentialByEmail, emailID)
+	var exists bool
+	err := row.Scan(&exists)
+	return exists, err
 }

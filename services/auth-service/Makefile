@@ -10,14 +10,14 @@ drop-db:
 	docker exec -it postgres18 dropdb hydro_zen_db
 
 migrate-create:
-	migrate create -ext sql -dir db/migration -seq $(name)
+	migrate create -ext sql -dir database/migrations -seq $(name)
 	# make migrate-create name=init_schema
 
 migrate-up:
-	migrate -path database/migration -database "postgres://root:12345@localhost:5432/hydro_zen_db?sslmode=disable" -verbose up
+	migrate -path database/migrations -database "postgres://root:12345@localhost:5432/hydro_zen_db?sslmode=disable" -verbose up
 
 migrate-down:
-	migrate -path database/migration -database "postgres://root:12345@localhost:5432/hydro_zen_db?sslmode=disable" -verbose down
+	migrate -path database/migrations -database "postgres://root:12345@localhost:5432/hydro_zen_db?sslmode=disable" -verbose down
 
 sqlc:
 	sqlc generate -f database/sqlc.yaml
