@@ -25,6 +25,20 @@ import {
   CardContent,
   CardFooter,
 } from "@/components/ui/card"
+import { Reveal } from "@/components/effects"
+import {
+  IconSun,
+  IconBuildingWarehouse,
+  IconArrowsExchange,
+  IconBuilding,
+} from "@tabler/icons-react"
+
+const typeIcons = {
+  outdoor: IconSun,
+  greenhouse: IconBuildingWarehouse,
+  mixed: IconArrowsExchange,
+  indoor: IconBuilding,
+}
 
 const areaUnits = [
   { value: "sq_ft", label: "Square Feet" },
@@ -64,7 +78,7 @@ export default function CreateFarmForm({ onClose }) {
   }
 
   return (
-    <Card className="w-full">
+    <Card className="glass-card highlight-edge w-full">
       <CardHeader className="flex-row items-center justify-between space-y-0 border-b border-border/40 pb-4">
         <div>
           <CardTitle className="flex items-center gap-2 text-lg">
@@ -89,6 +103,7 @@ export default function CreateFarmForm({ onClose }) {
       <form onSubmit={handleSubmit(onSubmit)}>
         <CardContent className="pt-5">
           <div className="space-y-5">
+            <Reveal duration={400}>
             <div className="space-y-2">
               <Label htmlFor="name">Farm Name *</Label>
               <div className="relative">
@@ -117,31 +132,36 @@ export default function CreateFarmForm({ onClose }) {
                 />
               </div>
             </div>
+            </Reveal>
 
+            <Reveal delay={80} duration={400}>
             <div className="space-y-2">
               <Label>Farm Type *</Label>
               <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                 {farmTypes.map((type) => {
                   const isSelected = selectedTypeId === type.id
+                  const TypeIcon = typeIcons[type.name] || IconPlant
                   return (
                     <button
                       key={type.id}
                       type="button"
                       onClick={() => setValue("farmTypeId", type.id, { shouldValidate: true })}
                       className={cn(
-                        "flex flex-col items-center gap-1.5 rounded-xl border-2 px-3 py-3 text-center transition-all duration-200",
+                        "group flex flex-col items-center gap-1.5 rounded-xl border-2 px-3 py-3 text-center transition-all duration-200",
                         isSelected
                           ? "border-emerald-500 bg-emerald-500/5 shadow-sm"
-                          : "border-border/60 bg-card hover:border-muted-foreground/30 hover:bg-muted/30"
+                          : "border-border/60 bg-card hover:-translate-y-0.5 hover:border-muted-foreground/30 hover:bg-muted/30"
                       )}
                     >
                       <span
                         className={cn(
-                          "flex size-8 items-center justify-center rounded-lg",
-                          isSelected ? "bg-emerald-500/15 text-emerald-600 dark:text-emerald-400" : "bg-muted text-muted-foreground"
+                          "flex size-8 items-center justify-center rounded-lg transition-transform duration-200",
+                          isSelected
+                            ? "scale-110 bg-emerald-500/15 text-emerald-600 dark:text-emerald-400"
+                            : "bg-muted text-muted-foreground group-hover:scale-105"
                         )}
                       >
-                        <IconPlant className="size-4" strokeWidth={1.75} />
+                        <TypeIcon className="size-4" strokeWidth={1.75} />
                       </span>
                       <span
                         className={cn(
@@ -166,9 +186,11 @@ export default function CreateFarmForm({ onClose }) {
                 </div>
               )}
             </div>
+            </Reveal>
 
             <Separator />
 
+            <Reveal delay={160} duration={400}>
             <div className="grid gap-4 sm:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="totalArea">Total Area *</Label>
@@ -221,6 +243,7 @@ export default function CreateFarmForm({ onClose }) {
                 />
               </div>
             </div>
+            </Reveal>
           </div>
         </CardContent>
 
