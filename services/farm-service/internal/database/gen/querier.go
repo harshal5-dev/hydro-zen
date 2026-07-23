@@ -9,6 +9,7 @@ import (
 )
 
 type Querier interface {
+	CreateFarm(ctx context.Context, arg CreateFarmParams) (Farm, error)
 	ListFarmTypes(ctx context.Context) ([]FarmType, error)
 }
 

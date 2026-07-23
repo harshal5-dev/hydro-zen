@@ -4,6 +4,7 @@ import (
 	"github.com/gin-gonic/gin"
 	"github.com/harshal5-dev/hydro-zen/services/farm-service/config"
 	"github.com/harshal5-dev/hydro-zen/services/farm-service/internal/app"
+	"github.com/harshal5-dev/hydro-zen/services/farm-service/internal/middlewares"
 )
 
 type Server struct {
@@ -22,6 +23,8 @@ func NewServer(container *app.Container) *Server {
 	server.configureModules()
 
 	router := gin.Default()
+	router.Use(middlewares.CorsMiddleware(server.config))
+
 	server.setupRoutes(router)
 	server.router = router
 
