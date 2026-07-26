@@ -1,20 +1,65 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
 import Layout from "@/components/layout/layout"
+import ProtectedRoute, { PublicOnlyRoute } from "@/components/auth/ProtectedRoute"
+
+// Public
+import Landing from "@/pages/Landing"
+import Login from "@/pages/auth/Login"
+import Register from "@/pages/auth/Register"
+
+// Protected (app)
 import Dashboard from "@/pages/Dashboard"
 import Farms from "@/pages/Farms"
 import FarmDetail from "@/pages/FarmDetail"
+import FarmFormPage from "@/pages/FarmFormPage"
 import Fields from "@/pages/Fields"
+import FieldFormPage from "@/pages/FieldFormPage"
+import SoilTypes from "@/pages/SoilTypes"
+import Crops from "@/pages/Crops"
+import Harvest from "@/pages/Harvest"
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<Dashboard />} />
-          <Route path="farms" element={<Farms />} />
-          <Route path="farms/:farmId" element={<FarmDetail />} />
-          <Route path="fields" element={<Fields />} />
+        {/* Public routes */}
+        <Route path="/" element={<Landing />} />
+        <Route
+          path="/login"
+          element={
+            <PublicOnlyRoute>
+              <Login />
+            </PublicOnlyRoute>
+          }
+        />
+        <Route
+          path="/register"
+          element={
+            <PublicOnlyRoute>
+              <Register />
+            </PublicOnlyRoute>
+          }
+        />
+
+        {/* Protected app — everything under /app requires auth */}
+        <Route element={<ProtectedRoute />}>
+          <Route path="/app" element={<Layout />}>
+            <Route index element={<Dashboard />} />
+            <Route path="farms" element={<Farms />} />
+            <Route path="farms/new" element={<FarmFormPage mode="create" />} />
+            <Route path="farms/:farmId" element={<FarmDetail />} />
+            <Route path="farms/:farmId/edit" element={<FarmFormPage mode="edit" />} />
+            <Route path="fields" element={<Fields />} />
+            <Route path="fields/new" element={<FieldFormPage mode="create" />} />
+            <Route path="fields/:fieldId/edit" element={<FieldFormPage mode="edit" />} />
+            <Route path="soil-types" element={<SoilTypes />} />
+            <Route path="crops" element={<Crops />} />
+            <Route path="harvest" element={<Harvest />} />
+          </Route>
         </Route>
+
+        {/* Fallback */}
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   )

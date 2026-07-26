@@ -124,6 +124,117 @@ const farms = [
   },
 ]
 
+const soilTypes = [
+  {
+    id: "st-0001-0000-0000-000000000001",
+    name: "sandy_loam",
+    displayName: "Sandy Loam",
+    description:
+      "A balanced mix of sand, silt, and clay with a high sand content. Warms quickly in spring and drains freely — a forgiving, easy-to-work soil loved by root crops.",
+    waterRetention: "medium",
+    drainage: "good",
+    phRange: "6.0–7.0",
+    nutrientRetention: "medium",
+    bestFor:
+      "Root vegetables (carrots, potatoes, onions), tomatoes, peppers, and cucumbers. Great for early spring planting because it warms up fast.",
+    challenges:
+      "Dries out quickly in summer, so needs more frequent irrigation. Nutrients leach faster — feed little and often rather than in big doses.",
+    amendmentsNeeded:
+      "Add compost or aged manure each season to boost organic matter. Mulch to hold moisture. Use slow-release fertilizers to counter leaching.",
+    color: "wheat",
+  },
+  {
+    id: "st-0002-0000-0000-000000000002",
+    name: "clay",
+    displayName: "Clay",
+    description:
+      "Heavy, fine-textured soil made of tiny packed particles. Rich in nutrients and holds water well, but dense and slow to drain or warm up.",
+    waterRetention: "high",
+    drainage: "poor",
+    phRange: "6.5–8.0",
+    nutrientRetention: "high",
+    bestFor:
+      "Brassicas (cabbage, broccoli), beans, shallow-rooted leafy greens, and perennials that like firm anchoring.",
+    challenges:
+      "Compacts easily, waterlogs after rain, and bakes hard when dry. Slow to warm in spring, delaying planting. Hard to dig when wet.",
+    amendmentsNeeded:
+      "Add generous compost, grit, or coarse sand to open structure. Raised beds help. Avoid walking on it when wet to prevent compaction.",
+    color: "clay",
+  },
+  {
+    id: "st-0003-0000-0000-000000000003",
+    name: "silt",
+    displayName: "Silt",
+    description:
+      "Smooth, fine-grained soil that sits between sand and clay. Soft and fertile, retains moisture well, and is easy to cultivate when managed.",
+    waterRetention: "high",
+    drainage: "moderate",
+    phRange: "6.0–7.0",
+    nutrientRetention: "high",
+    bestFor:
+      "Moisture-loving crops like lettuce, spinach, herbs, and most vegetables. Good for shrubs and trees.",
+    challenges:
+      "Prone to compaction and surface crusting. Can become waterlogged and erode easily on slopes if left bare.",
+    amendmentsNeeded:
+      "Mix in organic matter to improve structure and prevent compaction. Mulch to protect the surface and reduce crusting.",
+    color: "sky",
+  },
+  {
+    id: "st-0004-0000-0000-000000000004",
+    name: "loam",
+    displayName: "Loam",
+    description:
+      "The ideal garden soil — an even blend of sand, silt, and clay. Drains well, holds moisture and nutrients, and is easy to work.",
+    waterRetention: "medium",
+    drainage: "good",
+    phRange: "6.0–7.0",
+    nutrientRetention: "high",
+    bestFor:
+      "Almost everything — the most versatile soil. Vegetables, fruits, herbs, and flowers all thrive in loam.",
+    challenges:
+      "Few. Maintain it with regular organic matter; otherwise it can degrade toward sand or clay over time.",
+    amendmentsNeeded:
+      "Top up with compost annually to keep it rich and well-structured. Light mulching to protect microbial life.",
+    color: "leaf",
+  },
+  {
+    id: "st-0005-0000-0000-000000000005",
+    name: "chalky",
+    displayName: "Chalky / Calcareous",
+    description:
+      "Alkaline, stony soil over chalk or limestone. Drains fast and is often shallow, which limits deep-rooted crops.",
+    waterRetention: "low",
+    drainage: "excellent",
+    phRange: "7.1–8.5",
+    nutrientRetention: "low",
+    bestFor:
+      "Alkaline-tolerant crops: spinach, cabbage, beets, and many herbs (lavender, thyme). Avoid acid-lovers like blueberries.",
+    challenges:
+      "High pH locks up iron and manganese, causing yellowing (chlorosis). Dries fast and is low in organic matter.",
+    amendmentsNeeded:
+      "Add compost to improve fertility and moisture. Use acidifying fertilizers or grow in raised beds with imported soil for sensitive crops.",
+    color: "sky",
+  },
+  {
+    id: "st-0006-0000-0000-000000000006",
+    name: "peaty",
+    displayName: "Peaty",
+    description:
+      "Dark, organic-rich soil formed in waterlogged bogs. Holds huge amounts of water and is naturally acidic and fertile.",
+    waterRetention: "high",
+    drainage: "poor",
+    phRange: "4.0–5.5",
+    nutrientRetention: "high",
+    bestFor:
+      "Acid-loving plants: blueberries, cranberries, rhododendrons, azaleas, and some brassicas if pH is raised.",
+    challenges:
+      "Very acidic, can be waterlogged, and may lack key minerals. Can shrink and blow away if drained and dried out.",
+    amendmentsNeeded:
+      "Lime to raise pH for most crops. Improve drainage with raised beds. Balance nutrients as peat can tie up nitrogen.",
+    color: "clay",
+  },
+]
+
 const fields = [
   {
     id: "fd01-0001-0000-0000-000000000001",
@@ -131,6 +242,7 @@ const fields = [
     name: "West Tomato Patch",
     area: 5000,
     soilType: "Sandy Loam",
+    soilTypeId: "st-0001-0000-0000-000000000001",
     isActive: true,
     cropName: "Beefsteak Tomatoes",
     status: "growing",
@@ -141,6 +253,7 @@ const fields = [
     name: "East Pepper Field",
     area: 6000,
     soilType: "Clay Loam",
+    soilTypeId: "st-0002-0000-0000-000000000002",
     isActive: true,
     cropName: "Bell Peppers",
     status: "flowering",
@@ -151,6 +264,7 @@ const fields = [
     name: "North Herb Garden",
     area: 2000,
     soilType: "Silty Loam",
+    soilTypeId: "st-0003-0000-0000-000000000003",
     isActive: true,
     cropName: "Basil & Cilantro",
     status: "harvested",
@@ -161,6 +275,7 @@ const fields = [
     name: "South Squash Bed",
     area: 4000,
     soilType: "Loam",
+    soilTypeId: "st-0004-0000-0000-000000000004",
     isActive: false,
     cropName: null,
     status: null,
@@ -171,6 +286,7 @@ const fields = [
     name: "NFT Rack Alpha",
     area: 800,
     soilType: null,
+    soilTypeId: null,
     isActive: true,
     cropName: "Butterhead Lettuce",
     status: "growing",
@@ -181,6 +297,7 @@ const fields = [
     name: "NFT Rack Beta",
     area: 800,
     soilType: null,
+    soilTypeId: null,
     isActive: true,
     cropName: "Romaine Lettuce",
     status: "seeding",
@@ -191,6 +308,7 @@ const fields = [
     name: "DWC Tank 1",
     area: 500,
     soilType: null,
+    soilTypeId: null,
     isActive: true,
     cropName: "Kale Mix",
     status: "growing",
@@ -201,6 +319,7 @@ const fields = [
     name: "Microgreen Station A",
     area: 200,
     soilType: null,
+    soilTypeId: null,
     isActive: true,
     cropName: "Sunflower Microgreens",
     status: "growing",
@@ -211,6 +330,7 @@ const fields = [
     name: "Herb Wall",
     area: 300,
     soilType: null,
+    soilTypeId: null,
     isActive: true,
     cropName: "Sweet Basil",
     status: "flowering",
@@ -221,6 +341,7 @@ const fields = [
     name: "Outdoor Cucumber Trellis",
     area: 3000,
     soilType: "Sandy Loam",
+    soilTypeId: "st-0001-0000-0000-000000000001",
     isActive: true,
     cropName: "English Cucumbers",
     status: "harvested",
@@ -277,4 +398,4 @@ const recentActivity = [
   },
 ]
 
-export { farmTypes, farms, fields, stats, recentActivity }
+export { farmTypes, farms, fields, soilTypes, stats, recentActivity }
