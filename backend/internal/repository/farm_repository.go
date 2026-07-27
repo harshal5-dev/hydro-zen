@@ -2,28 +2,27 @@ package repository
 
 import (
 	"context"
-
-	"github.com/harshal5-dev/hydro-zen/backend/internal/repository/sqlc"
+	db "github.com/harshal5-dev/hydro-zen/backend/internal/db/queries"
 )
 
 type FarmRepository interface {
-	CreateFarm(context.Context, sqlc.CreateFarmParams) (sqlc.Farm, error)
+	CreateFarm(context.Context, db.CreateFarmParams) (db.Farm, error)
 }
 
 type FarmRepositoryImpl struct {
-	store Store
+	store db.Store
 }
 
-func NewRepository(store Store) FarmRepository {
+func NewRepository(store db.Store) FarmRepository {
 	return &FarmRepositoryImpl{
 		store: store,
 	}
 }
 
-func (r FarmRepositoryImpl) CreateFarm(ctx context.Context, createFarmReq sqlc.CreateFarmParams) (sqlc.Farm, error) {
+func (r FarmRepositoryImpl) CreateFarm(ctx context.Context, createFarmReq db.CreateFarmParams) (db.Farm, error) {
 	farm, err := r.store.CreateFarm(ctx, createFarmReq)
 	if err != nil {
-		return sqlc.Farm{}, err
+		return db.Farm{}, err
 	}
 	return farm, nil
 }

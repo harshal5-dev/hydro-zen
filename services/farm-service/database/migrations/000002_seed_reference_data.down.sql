@@ -1,2 +1,0 @@
-TRUNCATE TABLE farm_types, soil_types RESTART IDENTITY CASCADE;
-TRUNCATE TABLE system_types, crop_categories RESTART IDENTITY CASCADE;
