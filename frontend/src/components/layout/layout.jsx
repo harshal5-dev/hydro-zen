@@ -42,7 +42,10 @@ const navGroups = [
   },
   {
     label: "Resources",
-    items: [{ label: "Soil Types", href: "/app/soil-types", icon: IconShovel }],
+    items: [
+      { label: "Farm Types", href: "/app/farm-types", icon: IconLeaf },
+      { label: "Soil Types", href: "/app/soil-types", icon: IconShovel },
+    ],
   },
 ];
 
@@ -52,6 +55,10 @@ function NavItem({ item, collapsed, index }) {
   return (
     <NavLink
       to={item.href}
+      // Dashboard (index route /app) must only match exactly — otherwise every
+      // /app/* route also marks it active. All other links use prefix matching
+      // so e.g. /app/farms stays active on /app/farms/:id.
+      end={item.href === "/app"}
       viewTransition
       style={{ animationDelay: `${index * 50}ms`, animationFillMode: "both" }}
       className={({ isActive }) =>
@@ -66,18 +73,20 @@ function NavItem({ item, collapsed, index }) {
     >
       {({ isActive }) => (
         <>
-          {/* Hover spotlight — soft glow that appears behind inactive items */}
-          {!isActive && (
-            <span className="absolute inset-0 -z-10 scale-90 rounded-xl bg-leaf/0 opacity-0 transition-all duration-200 group-hover/nav:scale-100 group-hover/nav:bg-leaf/10 group-hover/nav:opacity-100" />
-          )}
-          {/* Active pill — solid farm-green with depth. */}
+          {/* Active pill — solid farm-green with depth. First child so it sits
+              behind the icon/label without needing a negative z-index (which
+              would push it behind the sidebar). */}
           {isActive && (
-            <span className="absolute inset-0 -z-10 animate-in rounded-xl bg-linear-to-br from-leaf to-sage-deep shadow-md shadow-leaf/30 zoom-in-95 fade-in" />
+            <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-leaf to-sage-deep shadow-md shadow-leaf/30" />
+          )}
+          {/* Hover spotlight — soft glow behind inactive items */}
+          {!isActive && (
+            <span className="absolute inset-0 rounded-xl bg-leaf/0 opacity-0 transition-all duration-200 group-hover/nav:bg-leaf/10 group-hover/nav:opacity-100" />
           )}
           <Icon
             className={cn(
-              "shrink-0 transition-transform duration-200",
-              collapsed ? "size-4.75" : "size-4.5",
+              "relative shrink-0 transition-transform duration-200",
+              collapsed ? "size-[19px]" : "size-[18px]",
               !isActive &&
                 "group-hover/nav:-translate-y-px group-hover/nav:scale-110",
               isActive && "drop-shadow-sm"
@@ -85,7 +94,7 @@ function NavItem({ item, collapsed, index }) {
             strokeWidth={1.85}
           />
           {!collapsed && (
-            <span className="truncate transition-transform duration-200 group-hover/nav:translate-x-0.5">
+            <span className="relative truncate transition-transform duration-200 group-hover/nav:translate-x-0.5">
               {item.label}
             </span>
           )}

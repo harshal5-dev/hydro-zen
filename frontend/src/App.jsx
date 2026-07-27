@@ -1,22 +1,25 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom"
-import Layout from "@/components/layout/layout"
-import ProtectedRoute, { PublicOnlyRoute } from "@/components/auth/ProtectedRoute"
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import Layout from "@/components/layout/layout";
+import ProtectedRoute, {
+  PublicOnlyRoute,
+} from "@/components/auth/ProtectedRoute";
 
 // Public
-import Landing from "@/pages/Landing"
-import Login from "@/pages/auth/Login"
-import Register from "@/pages/auth/Register"
+import Landing from "@/pages/Landing";
+import Login from "@/pages/auth/Login";
+import Register from "@/pages/auth/Register";
 
 // Protected (app)
-import Dashboard from "@/pages/Dashboard"
-import Farms from "@/pages/Farms"
-import FarmDetail from "@/pages/FarmDetail"
-import FarmFormPage from "@/pages/FarmFormPage"
-import Fields from "@/pages/Fields"
-import FieldFormPage from "@/pages/FieldFormPage"
-import SoilTypes from "@/pages/SoilTypes"
-import Crops from "@/pages/Crops"
-import Harvest from "@/pages/Harvest"
+import Dashboard from "@/pages/Dashboard";
+import Farms from "@/pages/Farms";
+import FarmDetail from "@/pages/FarmDetail";
+import FarmFormPage from "@/pages/FarmFormPage";
+import Fields from "@/pages/Fields";
+import FieldFormPage from "@/pages/FieldFormPage";
+import SoilTypes from "@/pages/SoilTypes";
+import Crops from "@/pages/Crops";
+import Harvest from "@/pages/Harvest";
+import FarmType from "./features/resources/farm-type/FarmType";
 
 function App() {
   return (
@@ -48,11 +51,21 @@ function App() {
             <Route path="farms" element={<Farms />} />
             <Route path="farms/new" element={<FarmFormPage mode="create" />} />
             <Route path="farms/:farmId" element={<FarmDetail />} />
-            <Route path="farms/:farmId/edit" element={<FarmFormPage mode="edit" />} />
+            <Route
+              path="farms/:farmId/edit"
+              element={<FarmFormPage mode="edit" />}
+            />
             <Route path="fields" element={<Fields />} />
-            <Route path="fields/new" element={<FieldFormPage mode="create" />} />
-            <Route path="fields/:fieldId/edit" element={<FieldFormPage mode="edit" />} />
+            <Route
+              path="fields/new"
+              element={<FieldFormPage mode="create" />}
+            />
+            <Route
+              path="fields/:fieldId/edit"
+              element={<FieldFormPage mode="edit" />}
+            />
             <Route path="soil-types" element={<SoilTypes />} />
+            <Route path="farm-types" element={<FarmType />} />
             <Route path="crops" element={<Crops />} />
             <Route path="harvest" element={<Harvest />} />
           </Route>
@@ -62,7 +75,7 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
-  )
+  );
 }
 
-export default App
+export default App;
