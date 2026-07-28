@@ -1,10 +1,8 @@
 package farmtype
 
 import (
-	"log"
-	"net/http"
-
 	"github.com/gin-gonic/gin"
+	"github.com/harshal5-dev/hydro-zen/backend/pkg/response"
 )
 
 type FarmTypesHandler interface {
@@ -24,10 +22,9 @@ func NewFarmTypesHandler(farmTypesService FarmTypesService) FarmTypesHandler {
 func (h *FarmTypesHandlerImpl) ListFarmTypes(ctx *gin.Context) {
 	list, err := h.farmTypesService.ListFarmTypes(ctx)
 	if err != nil {
-		log.Printf("Error fetching farm types: %v", err)
-		ctx.JSON(http.StatusInternalServerError, gin.H{"error": "unable to fetch farmTypes"})
+		response.InternalError(ctx, "unable to fetch farmTypes")
 		return
 	}
 
-	ctx.JSON(http.StatusOK, list)
+	response.OKTotal(ctx, list, response.NewTotal(len(list)))
 }

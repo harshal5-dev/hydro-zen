@@ -19,7 +19,9 @@ import FieldFormPage from "@/pages/FieldFormPage";
 import SoilTypes from "@/pages/SoilTypes";
 import Crops from "@/pages/Crops";
 import Harvest from "@/pages/Harvest";
-import FarmType from "./features/resources/farm-type/FarmType";
+import FarmType from "../features/resources/farm-type/FarmType";
+import SystemTypes from "../pages/SystemTypes";
+import CropCategories from "../pages/CropCategories";
 
 function App() {
   return (
@@ -66,6 +68,8 @@ function App() {
             />
             <Route path="soil-types" element={<SoilTypes />} />
             <Route path="farm-types" element={<FarmType />} />
+            <Route path="system-types" element={<SystemTypes />} />
+            <Route path="crop-categories" element={<CropCategories />} />
             <Route path="crops" element={<Crops />} />
             <Route path="harvest" element={<Harvest />} />
           </Route>

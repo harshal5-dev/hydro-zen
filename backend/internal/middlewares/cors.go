@@ -1,6 +1,7 @@
 package middlewares
 
 import (
+	"fmt"
 	"strings"
 
 	"github.com/gin-contrib/cors"
@@ -13,11 +14,13 @@ var defaultCORSAllowedOrigins = []string{
 }
 
 func CorsMiddleware(cfg config.Config) gin.HandlerFunc {
+	fmt.Println("CORS Allowed Origins:", parseAllowedOrigins(cfg.CORSAllowedOrigins))
 	return cors.New(cors.Config{
-		AllowOrigins:  parseAllowedOrigins(cfg.CORSAllowedOrigins),
-		AllowMethods:  []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
-		AllowHeaders:  []string{"Origin", "Content-Type", "Accept"},
-		ExposeHeaders: []string{"Content-Length"},
+		AllowOrigins:     parseAllowedOrigins(cfg.CORSAllowedOrigins),
+		AllowMethods:     []string{"GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"},
+		AllowHeaders:     []string{"Origin", "Content-Type", "Accept"},
+		ExposeHeaders:    []string{"Content-Length"},
+		AllowCredentials: true,
 	})
 }
 

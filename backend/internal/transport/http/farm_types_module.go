@@ -14,8 +14,8 @@ func newFarmTypesModule(handler farmtype.FarmTypesHandler) RouteModule {
 }
 
 func (module *FarmTypesModule) RegisterPublicRoutes(public *gin.RouterGroup) {
-	authGroup := public.Group("/farm-types")
-	authGroup.GET("/", module.handler.ListFarmTypes)
+	farmTypesGroup := public.Group("/farm-types")
+	farmTypesGroup.GET("", module.handler.ListFarmTypes)
 }
 
 func (module *FarmTypesModule) RegisterProtectedRoutes(private *gin.RouterGroup) {

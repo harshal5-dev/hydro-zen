@@ -398,4 +398,320 @@ const recentActivity = [
   },
 ]
 
-export { farmTypes, farms, fields, soilTypes, stats, recentActivity }
+const systemTypes = [
+  {
+    id: "sys-nft-0001",
+    name: "nft",
+    displayName: "NFT (Nutrient Film Technique)",
+    description:
+      "A shallow stream of nutrient-rich water flows continuously through sloped channels. Plant roots dangle through holes and absorb nutrients from a thin film (1-2mm deep), while the upper roots breathe air.",
+    howItWorks:
+      "A submersible pump pushes nutrient solution to the high end of sloped channels (1-2% grade). Solution flows as a thin film across the channel floor and drains back to the reservoir. Roots grow into a mat, soaking in the film while breathing from the air gap above.",
+    waterFlowType: "continuous",
+    pumpRequired: true,
+    airPumpRequired: false,
+    growingMediumNeeded: "minimal",
+    failureRisk: "high",
+    failureWindowHours: "2-4 hours",
+    idealCrops:
+      "Leafy greens: lettuce, spinach, kale, Swiss chard, arugula. Herbs: basil, cilantro, mint. Best for small root systems and short cycles.",
+    unsuitableCrops:
+      "Large fruiting plants: tomatoes, peppers, cucumbers (roots clog channels). Root vegetables. Long-season crops with dense root mass.",
+    maintenanceLevel: "medium",
+    setupComplexity: "intermediate",
+    costLevel: "medium",
+    plantsPerSqMeter: "20-30",
+    typicalReservoirSize: "50-200L per rack",
+    color: "sky",
+  },
+  {
+    id: "sys-dwc-0002",
+    displayName: "DWC (Deep Water Culture)",
+    name: "dwc",
+    description:
+      "Plants float on styrofoam rafts over a deep tank of nutrient solution. Roots hang fully submerged in oxygenated water. Air stones bubble oxygen 24/7 — the critical component.",
+    howItWorks:
+      "A deep reservoir (8-12+ inches) holds nutrient solution. Plants sit in net pots in a floating raft. An air pump forces air through air stones at the bottom, creating fine bubbles that oxygenate the water. Water is static except for bubble movement.",
+    waterFlowType: "static",
+    pumpRequired: false,
+    airPumpRequired: true,
+    growingMediumNeeded: "minimal",
+    failureRisk: "high",
+    failureWindowHours: "4-12 hours",
+    idealCrops:
+      "Leafy greens: lettuce (ideal for DWC), kale, chard. Herbs: basil, mint, watercress. Bok choy. Fast single-harvest crops.",
+    unsuitableCrops:
+      "Root vegetables: carrots, radishes, beets (submerged roots rot). Long-season fruiting. Multiple-harvest crops that disturb the raft.",
+    maintenanceLevel: "low",
+    setupComplexity: "beginner",
+    costLevel: "low",
+    plantsPerSqMeter: "15-25",
+    typicalReservoirSize: "50-500L per tank",
+    color: "sky",
+  },
+  {
+    id: "sys-ebb-0003",
+    name: "ebb_flow",
+    displayName: "Ebb & Flow (Flood & Drain)",
+    description:
+      "A tray filled with growing medium is periodically flooded with nutrient solution on a timer, then drains back. Roots get nutrients during flood cycles and air during drain cycles.",
+    howItWorks:
+      "A timer-controlled pump floods the grow tray (typically 15 min). After the pump stops, solution drains back (45-60 min). The medium retains moisture between floods. The cycle repeats 4-8 times per day depending on crop and temperature.",
+    waterFlowType: "timed",
+    pumpRequired: true,
+    airPumpRequired: false,
+    growingMediumNeeded: "required",
+    failureRisk: "medium",
+    failureWindowHours: "12-24 hours",
+    idealCrops:
+      "Fruiting crops: tomatoes, peppers, cucumbers, eggplants, strawberries. Larger plants needing root support. Flowers. Seed starting (entire trays).",
+    unsuitableCrops:
+      "Microgreens (washed around during floods). Very small seeds (displaced). Root vegetables (medium gets in the way).",
+    maintenanceLevel: "medium",
+    setupComplexity: "intermediate",
+    costLevel: "medium",
+    plantsPerSqMeter: "4-10",
+    typicalReservoirSize: "50-200L",
+    color: "leaf",
+  },
+  {
+    id: "sys-aero-0004",
+    name: "aeroponics",
+    displayName: "Aeroponics (High-Pressure Mist)",
+    description:
+      "Roots hang suspended in darkness inside a sealed chamber. Nutrient solution is atomized into a fine mist (50-80 microns) and sprayed onto roots at programmed intervals. Maximum oxygen exposure.",
+    howItWorks:
+      "A high-pressure pump (80-100 PSI) forces solution through fine mist nozzles inside a dark root chamber. Roots hang freely, receiving bursts of mist (3-5 seconds every 3-5 minutes). Excess drains back to the reservoir. Timers and solenoids control cycles precisely.",
+    waterFlowType: "mist",
+    pumpRequired: true,
+    airPumpRequired: false,
+    growingMediumNeeded: "none",
+    failureRisk: "very_high",
+    failureWindowHours: "30-60 minutes",
+    idealCrops:
+      "Leafy greens, herbs, strawberries, microgreens. High-value crops where growth speed matters. Cloning / propagation (rooting cuttings).",
+    unsuitableCrops:
+      "Large fruiting plants: tomatoes, squash (too heavy, no support). Root vegetables (pointless — roots are in air). Crops needing support structures.",
+    maintenanceLevel: "high",
+    setupComplexity: "advanced",
+    costLevel: "high",
+    plantsPerSqMeter: "15-25",
+    typicalReservoirSize: "20-100L",
+    color: "violet",
+  },
+  {
+    id: "sys-drip-0005",
+    name: "drip",
+    displayName: "Drip System",
+    description:
+      "Nutrient solution is delivered to the base of each plant through small tubes and drip emitters. Can be recirculating or run-to-waste. The most common commercial hydroponic method.",
+    howItWorks:
+      "A pump sends solution through mainline tubing to individual drip emitters at each plant. Emitters release solution at a controlled rate (1-4 L/hr). A timer controls the drip schedule (3-6 times/day for 10-30 min). The medium retains moisture between drips.",
+    waterFlowType: "timed",
+    pumpRequired: true,
+    airPumpRequired: false,
+    growingMediumNeeded: "required",
+    failureRisk: "medium",
+    failureWindowHours: "12-24 hours",
+    idealCrops:
+      "Fruiting crops: tomatoes, peppers, cucumbers, eggplants, melons, strawberries. Large plants needing individual feeding. Any crop benefiting from targeted root-zone feeding.",
+    unsuitableCrops:
+      "Microgreens (overkill, too much infrastructure). Very small herbs (dense planting works better in NFT). Crops where you want minimum infrastructure.",
+    maintenanceLevel: "medium",
+    setupComplexity: "intermediate",
+    costLevel: "medium",
+    plantsPerSqMeter: "3-6",
+    typicalReservoirSize: "50-500L",
+    color: "leaf",
+  },
+  {
+    id: "sys-kratky-0006",
+    name: "kratky",
+    displayName: "Kratky Method (Passive)",
+    description:
+      "The simplest hydroponic system. No pumps, no electricity, no moving parts. Plants sit in net pots above a static reservoir. As the plant drinks, the water level drops, exposing more roots to air. Set it and forget it.",
+    howItWorks:
+      "A container holds nutrient solution. The plant sits in a net pot suspended above the solution, with only the bottom 1/3 of roots submerged. As the plant consumes water over weeks, the level drops, creating an increasing air gap. Roots in the air gap breathe; roots still in water absorb nutrients.",
+    waterFlowType: "static",
+    pumpRequired: false,
+    airPumpRequired: false,
+    growingMediumNeeded: "required",
+    failureRisk: "low",
+    failureWindowHours: "24+ hours",
+    idealCrops:
+      "Leafy greens: lettuce (classic Kratky crop), spinach, kale. Herbs: basil, mint, cilantro. Fast-growing single-harvest crops. Educational setups.",
+    unsuitableCrops:
+      "Long-season fruiting: tomatoes, peppers (solution depletes before harvest). Multiple-harvest crops (refilling disturbs the air gap). Large plants. Hot climates (stagnant water heats up).",
+    maintenanceLevel: "low",
+    setupComplexity: "beginner",
+    costLevel: "low",
+    plantsPerSqMeter: "4-8",
+    typicalReservoirSize: "5-20L per container",
+    color: "wheat",
+  },
+]
+
+const cropCategories = [
+  {
+    id: "crop-leafy-0001",
+    name: "leafy_green",
+    displayName: "Leafy Greens",
+    description:
+      "Fast-growing plants harvested for their edible leaves. Short crop cycles (30-60 days). Thrive in cooler temperatures. The backbone of hydroponic production — highest yield per square meter.",
+    typicalPhMin: 5.5,
+    typicalPhMax: 6.0,
+    typicalEcMin: 0.8,
+    typicalEcMax: 1.2,
+    typicalPpmMin: 400,
+    typicalPpmMax: 600,
+    growthDurationDays: 45,
+    temperatureRangeC: "15-24",
+    lightHoursPerDay: 14,
+    lightRequirement: "medium",
+    harvestMethod:
+      "Cut-and-come-again for loose leaf. Whole head harvest for head lettuce. Multiple harvests possible from the same plant.",
+    bestSystems: "NFT, DWC, Kratky, Aeroponics",
+    exampleCrops:
+      "Bibb lettuce, Romaine, Butterhead, Spinach, Kale, Swiss chard, Arugula, Mizuna, Bok choy, Tatsoi",
+    color: "leaf",
+  },
+  {
+    id: "crop-herb-0002",
+    name: "herb",
+    displayName: "Herbs",
+    description:
+      "Aromatic plants grown for culinary, medicinal, or tea use. High-value per gram. Most herbs are perennials — multiple harvests from one planting over months.",
+    typicalPhMin: 5.8,
+    typicalPhMax: 6.4,
+    typicalEcMin: 1.0,
+    typicalEcMax: 1.8,
+    typicalPpmMin: 500,
+    typicalPpmMax: 900,
+    growthDurationDays: 40,
+    temperatureRangeC: "18-26",
+    lightHoursPerDay: 14,
+    lightRequirement: "medium-high",
+    harvestMethod:
+      "Selective pruning (pinch tops to encourage bushiness). Harvest outer leaves first. Never remove more than 1/3 of the plant at once.",
+    bestSystems: "NFT, DWC, Drip, Aeroponics",
+    exampleCrops:
+      "Genovese basil, Thai basil, Cilantro, Dill, Mint, Parsley, Oregano, Thyme, Sage, Chives, Rosemary",
+    color: "leaf",
+  },
+  {
+    id: "crop-fruiting-0003",
+    name: "fruiting",
+    displayName: "Fruiting Crops",
+    description:
+      "Plants that produce edible fruits after flowering. Longest growing cycle (60-120+ days). Higher nutrient demands than leafy crops. Need support structures for vines and heavy fruit.",
+    typicalPhMin: 5.8,
+    typicalPhMax: 6.5,
+    typicalEcMin: 1.8,
+    typicalEcMax: 3.0,
+    typicalPpmMin: 900,
+    typicalPpmMax: 1500,
+    growthDurationDays: 75,
+    temperatureRangeC: "18-30",
+    lightHoursPerDay: 16,
+    lightRequirement: "high",
+    harvestMethod:
+      "Selective picking at peak ripeness. Continuous harvest over weeks/months. Color and firmness indicate readiness.",
+    bestSystems: "Drip, Ebb & Flow, Dutch Bucket",
+    exampleCrops:
+      "Cherry tomatoes, Beefsteak tomatoes, Bell peppers, Hot peppers, Cucumbers, Eggplants, Strawberries, Melons, Zucchini",
+    color: "clay",
+  },
+  {
+    id: "crop-micro-0004",
+    name: "microgreen",
+    displayName: "Microgreens",
+    description:
+      "Edible seedlings harvested at the cotyledon or first true leaf stage, typically 7-21 days. Extremely nutrient-dense — up to 40x more nutrients than mature plants. Highest revenue per square foot.",
+    typicalPhMin: 5.5,
+    typicalPhMax: 6.5,
+    typicalEcMin: 0.4,
+    typicalEcMax: 0.8,
+    typicalPpmMin: 200,
+    typicalPpmMax: 400,
+    growthDurationDays: 12,
+    temperatureRangeC: "18-24",
+    lightHoursPerDay: 12,
+    lightRequirement: "low-medium",
+    harvestMethod:
+      "Single harvest: cut the entire tray at the stem base 1-2cm above medium. Sell as live trays or cut product. Perishable — use within 5-7 days refrigerated.",
+    bestSystems: "NFT, Ebb & Flow (shallow trays)",
+    exampleCrops:
+      "Broccoli microgreens, Radish micros, Sunflower shoots, Pea shoots, Wheatgrass, Arugula micros, Amaranth, Beet micros, Kohlrabi micros, Cress",
+    color: "leaf",
+  },
+  {
+    id: "crop-root-0005",
+    name: "root",
+    displayName: "Root Vegetables",
+    description:
+      "Plants grown for their edible underground parts — roots, tubers, bulbs. Challenging in hydroponics because the edible part needs space to expand. Most successful in deep medium-based systems.",
+    typicalPhMin: 6.0,
+    typicalPhMax: 6.5,
+    typicalEcMin: 1.2,
+    typicalEcMax: 1.8,
+    typicalPpmMin: 600,
+    typicalPpmMax: 900,
+    growthDurationDays: 60,
+    temperatureRangeC: "15-25",
+    lightHoursPerDay: 12,
+    lightRequirement: "medium",
+    harvestMethod:
+      "Single harvest: pull the entire plant when the root reaches desired size. Check by gently uncovering the top of the root. Harvest window is narrow — roots become woody if left too long.",
+    bestSystems: "DWC (deep media), Drip (coco coir/sand), Ebb & Flow (deep beds)",
+    exampleCrops:
+      "Radishes, Carrots (short varieties), Beets, Turnips, Potatoes (deep media), Onions (green), Garlic (green)",
+    color: "wheat",
+  },
+  {
+    id: "crop-flower-0006",
+    name: "flower",
+    displayName: "Edible Flowers & Ornamentals",
+    description:
+      "Plants grown for their flowers — either edible (culinary garnish) or ornamental (cut flowers). Niche high-value market. Specific light cycles trigger flowering in many species.",
+    typicalPhMin: 5.5,
+    typicalPhMax: 6.2,
+    typicalEcMin: 1.0,
+    typicalEcMax: 1.6,
+    typicalPpmMin: 500,
+    typicalPpmMax: 800,
+    growthDurationDays: 55,
+    temperatureRangeC: "18-28",
+    lightHoursPerDay: 14,
+    lightRequirement: "medium-high",
+    harvestMethod:
+      "Cut flowers at a specific bloom stage (varies by species). Morning harvest for longest vase life. Immediately place in water. Some flowers are single harvest, others rebloom.",
+    bestSystems: "Drip, Ebb & Flow, NFT (small varieties)",
+    exampleCrops:
+      "Marigolds, Nasturtiums, Pansies, Violas, Calendula, Lavender, Chamomile, Borage, Sunflowers (dwarf)",
+    color: "violet",
+  },
+  {
+    id: "crop-grain-0007",
+    name: "grain",
+    displayName: "Grains & Fodder",
+    description:
+      "Cereal crops grown for grain production or as animal fodder. In hydroponics, primarily grown as sprouted fodder (6-10 days) for livestock feed. Full grain production is possible but requires large scale.",
+    typicalPhMin: 6.0,
+    typicalPhMax: 6.5,
+    typicalEcMin: 0.6,
+    typicalEcMax: 1.0,
+    typicalPpmMin: 300,
+    typicalPpmMax: 500,
+    growthDurationDays: 10,
+    temperatureRangeC: "18-24",
+    lightHoursPerDay: 12,
+    lightRequirement: "low",
+    harvestMethod:
+      "Fodder: harvest the entire mat at day 7-10 when grass is 15-20cm tall. Feed the entire mat (roots + greens) to animals. Grain: harvest when seed heads are dry and brown.",
+    bestSystems: "Ebb & Flow (fodder trays), NFT (fodder channels)",
+    exampleCrops: "Barley (fodder), Wheat (fodder & grain), Oats (fodder), Rye, Corn (sprouts), Sorghum",
+    color: "wheat",
+  },
+]
+
+export { farmTypes, farms, fields, soilTypes, systemTypes, cropCategories, stats, recentActivity }

@@ -12,6 +12,8 @@ import {
   IconLeaf,
   IconBasket,
   IconShovel,
+  IconBuildingWarehouse,
+  IconDroplet,
 } from "@tabler/icons-react";
 import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
@@ -43,8 +45,18 @@ const navGroups = [
   {
     label: "Resources",
     items: [
-      { label: "Farm Types", href: "/app/farm-types", icon: IconLeaf },
+      {
+        label: "Farm Types",
+        href: "/app/farm-types",
+        icon: IconBuildingWarehouse,
+      },
       { label: "Soil Types", href: "/app/soil-types", icon: IconShovel },
+      { label: "Grow Systems", href: "/app/system-types", icon: IconDroplet },
+      {
+        label: "Crop Categories",
+        href: "/app/crop-categories",
+        icon: IconLeaf,
+      },
     ],
   },
 ];
@@ -77,7 +89,7 @@ function NavItem({ item, collapsed, index }) {
               behind the icon/label without needing a negative z-index (which
               would push it behind the sidebar). */}
           {isActive && (
-            <span className="absolute inset-0 rounded-xl bg-gradient-to-br from-leaf to-sage-deep shadow-md shadow-leaf/30" />
+            <span className="absolute inset-0 rounded-xl bg-linear-to-br from-leaf to-sage-deep shadow-md shadow-leaf/30" />
           )}
           {/* Hover spotlight — soft glow behind inactive items */}
           {!isActive && (
@@ -86,7 +98,7 @@ function NavItem({ item, collapsed, index }) {
           <Icon
             className={cn(
               "relative shrink-0 transition-transform duration-200",
-              collapsed ? "size-[19px]" : "size-[18px]",
+              collapsed ? "size-4.75" : "size-4.5",
               !isActive &&
                 "group-hover/nav:-translate-y-px group-hover/nav:scale-110",
               isActive && "drop-shadow-sm"

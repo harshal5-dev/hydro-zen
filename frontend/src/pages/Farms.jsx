@@ -349,43 +349,18 @@ export default function Farms() {
             </p>
           </div>
           <div className="flex items-center gap-2">
-            {view === "farms" && (
-              <Link to="/app/farms/new">
-                <Button size="sm" className="gap-1.5">
-                  <IconPlus className="size-4" strokeWidth={2.2} />
-                  New Farm
-                </Button>
-              </Link>
-            )}
-            <div className="glass flex items-center rounded-xl p-0.5">
-              <button
-                onClick={() => handleViewChange("farms")}
-                className={cn(
-                  "rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200",
-                  view === "farms"
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <IconPlant
-                  className="mr-1.5 inline size-4"
-                  strokeWidth={1.75}
-                />
-                My Farms
-              </button>
-              <button
-                onClick={() => handleViewChange("types")}
-                className={cn(
-                  "rounded-lg px-3 py-1.5 text-sm font-medium transition-all duration-200",
-                  view === "types"
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                <IconLeaf className="mr-1.5 inline size-4" strokeWidth={1.75} />
+            <Link to="/app/farm-types">
+              <Button variant="outline" size="sm" className="gap-1.5">
+                <IconBuildingWarehouse className="size-4" strokeWidth={1.85} />
                 Farm Types
-              </button>
-            </div>
+              </Button>
+            </Link>
+            <Link to="/app/farms/new">
+              <Button size="sm" className="gap-1.5">
+                <IconPlus className="size-4" strokeWidth={2.2} />
+                New Farm
+              </Button>
+            </Link>
           </div>
         </div>
       </Reveal>
@@ -461,28 +436,6 @@ export default function Farms() {
                 </div>
               )}
             </>
-          )}
-        </div>
-      )}
-
-      {/* Farm types — with skeleton loaders */}
-      {view === "types" && (
-        <div className="space-y-6">
-          {loading ? (
-            <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <FarmTypeCardSkeleton key={i} />
-              ))}
-            </div>
-          ) : (
-            <div
-              key={`types-${view}`}
-              className="grid gap-5 sm:grid-cols-2 xl:grid-cols-4"
-            >
-              {farmTypes.map((type) => (
-                <FarmTypeCard key={type.id} type={type} />
-              ))}
-            </div>
           )}
         </div>
       )}
