@@ -2,7 +2,7 @@ package farmtype
 
 import db "github.com/harshal5-dev/hydro-zen/backend/internal/db/queries"
 
-func toFarmType(ft db.FarmType) FarmTypeRes {
+func toFarmTypeRes(ft db.FarmType) FarmTypeRes {
 	return FarmTypeRes{
 		ID:                ft.ID,
 		Name:              ft.Name,
@@ -17,7 +17,7 @@ func toFarmType(ft db.FarmType) FarmTypeRes {
 func toFarmTypes(raws []db.FarmType) []FarmTypeRes {
 	list := make([]FarmTypeRes, len(raws))
 	for i, farmType := range raws {
-		list[i] = toFarmType(farmType)
+		list[i] = toFarmTypeRes(farmType)
 	}
 	return list
 }

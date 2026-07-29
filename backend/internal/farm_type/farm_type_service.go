@@ -6,21 +6,21 @@ import (
 	"github.com/harshal5-dev/hydro-zen/backend/internal/repository"
 )
 
-type FarmTypesService interface {
+type FarmTypeService interface {
 	ListFarmTypes(context.Context) ([]FarmTypeRes, error)
 }
 
-type FarmTypesServiceImpl struct {
-	farmTypesRepo repository.FarmTypesRepository
+type FarmTypeServiceImpl struct {
+	farmTypesRepo repository.FarmTypeRepository
 }
 
-func NewFarmTypesService(farmTypesRepo repository.FarmTypesRepository) FarmTypesService {
-	return &FarmTypesServiceImpl{
+func NewFarmTypesService(farmTypesRepo repository.FarmTypeRepository) FarmTypeService {
+	return &FarmTypeServiceImpl{
 		farmTypesRepo: farmTypesRepo,
 	}
 }
 
-func (s *FarmTypesServiceImpl) ListFarmTypes(ctx context.Context) ([]FarmTypeRes, error) {
+func (s *FarmTypeServiceImpl) ListFarmTypes(ctx context.Context) ([]FarmTypeRes, error) {
 	list, err := s.farmTypesRepo.ListFarmTypes(ctx)
 	if err != nil {
 		return nil, err

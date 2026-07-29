@@ -5,18 +5,22 @@ import (
 	db "github.com/harshal5-dev/hydro-zen/backend/internal/db/queries"
 	farmtype "github.com/harshal5-dev/hydro-zen/backend/internal/farm_type"
 	"github.com/harshal5-dev/hydro-zen/backend/internal/repository"
+	soiltype "github.com/harshal5-dev/hydro-zen/backend/internal/soil_type"
 )
 
 type Services struct {
-	FarmTypes farmtype.FarmTypesService
+	FarmTypes farmtype.FarmTypeService
+	SoilTypes soiltype.SoilTypeService
 }
 
 type Handlers struct {
-	FarmTypes farmtype.FarmTypesHandler
+	FarmTypes farmtype.FarmTypeHandler
+	SoilTypes soiltype.SoilTypeHandler
 }
 
 type Repositories struct {
-	FarmTypes repository.FarmTypesRepository
+	FarmTypes repository.FarmTypeRepository
+	SoilTypes repository.SoilTypesRepository
 }
 
 type Container struct {
@@ -35,14 +39,17 @@ func NewContainer(cfg config.Config, store db.Store) *Container {
 
 	container.Repositories = Repositories{
 		FarmTypes: repository.NewFarmTypesRepository(container.Store),
+		SoilTypes: repository.NewSoilTypesRepository(container.Store),
 	}
 
 	container.Services = Services{
 		FarmTypes: farmtype.NewFarmTypesService(container.Repositories.FarmTypes),
+		SoilTypes: soiltype.NewSoilTypeService(container.Repositories.SoilTypes),
 	}
 
 	container.Handlers = Handlers{
 		FarmTypes: farmtype.NewFarmTypesHandler(container.Services.FarmTypes),
+		SoilTypes: soiltype.NewSoilTypeHandler(container.Services.SoilTypes),
 	}
 
 	return container

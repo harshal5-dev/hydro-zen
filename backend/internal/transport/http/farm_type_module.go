@@ -6,10 +6,10 @@ import (
 )
 
 type FarmTypesModule struct {
-	handler farmtype.FarmTypesHandler
+	handler farmtype.FarmTypeHandler
 }
 
-func newFarmTypesModule(handler farmtype.FarmTypesHandler) RouteModule {
+func newFarmTypesModule(handler farmtype.FarmTypeHandler) RouteModule {
 	return &FarmTypesModule{handler: handler}
 }
 
@@ -19,6 +19,4 @@ func (module *FarmTypesModule) RegisterPublicRoutes(public *gin.RouterGroup) {
 }
 
 func (module *FarmTypesModule) RegisterProtectedRoutes(private *gin.RouterGroup) {
-	// authGroup := private.Group("/auth")
-	// authGroup.GET("/me", module.handler.GetCurrentUser)
 }

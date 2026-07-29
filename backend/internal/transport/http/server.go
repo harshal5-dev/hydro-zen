@@ -39,5 +39,6 @@ func (server *Server) configureModules() {
 	server.modules = []RouteModule{
 		newSystemModule(server.healthCheck),
 		newFarmTypesModule(server.container.Handlers.FarmTypes),
+		newSoilTypesModule(server.container.Handlers.SoilTypes),
 	}
 }

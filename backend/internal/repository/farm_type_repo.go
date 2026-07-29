@@ -6,21 +6,21 @@ import (
 	db "github.com/harshal5-dev/hydro-zen/backend/internal/db/queries"
 )
 
-type FarmTypesRepository interface {
+type FarmTypeRepository interface {
 	ListFarmTypes(context.Context) ([]db.FarmType, error)
 }
 
-type FarmTypesRepositoryImpl struct {
+type FarmTypeRepositoryImpl struct {
 	store db.Store
 }
 
-func NewFarmTypesRepository(store db.Store) FarmTypesRepository {
-	return &FarmTypesRepositoryImpl{
+func NewFarmTypesRepository(store db.Store) FarmTypeRepository {
+	return &FarmTypeRepositoryImpl{
 		store: store,
 	}
 }
 
-func (r *FarmTypesRepositoryImpl) ListFarmTypes(ctx context.Context) ([]db.FarmType, error) {
+func (r *FarmTypeRepositoryImpl) ListFarmTypes(ctx context.Context) ([]db.FarmType, error) {
 	list, err := r.store.ListFarmTypes(ctx)
 	if err != nil {
 		return nil, err

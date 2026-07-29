@@ -5,21 +5,21 @@ import (
 	"github.com/harshal5-dev/hydro-zen/backend/pkg/response"
 )
 
-type FarmTypesHandler interface {
+type FarmTypeHandler interface {
 	ListFarmTypes(*gin.Context)
 }
 
-type FarmTypesHandlerImpl struct {
-	farmTypesService FarmTypesService
+type FarmTypeHandlerImpl struct {
+	farmTypesService FarmTypeService
 }
 
-func NewFarmTypesHandler(farmTypesService FarmTypesService) FarmTypesHandler {
-	return &FarmTypesHandlerImpl{
+func NewFarmTypesHandler(farmTypesService FarmTypeService) FarmTypeHandler {
+	return &FarmTypeHandlerImpl{
 		farmTypesService: farmTypesService,
 	}
 }
 
-func (h *FarmTypesHandlerImpl) ListFarmTypes(ctx *gin.Context) {
+func (h *FarmTypeHandlerImpl) ListFarmTypes(ctx *gin.Context) {
 	list, err := h.farmTypesService.ListFarmTypes(ctx)
 	if err != nil {
 		response.InternalError(ctx, "unable to fetch farmTypes")
