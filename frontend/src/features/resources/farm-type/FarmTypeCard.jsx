@@ -65,7 +65,7 @@ const FarmTypeCard = ({ type }) => {
       </div>
 
       {/* Title + description */}
-      <div className="px-5 pt-8 pb-4">
+      <div className="px-5 pt-3 pb-4">
         <h3 className="font-heading text-lg font-bold tracking-tight">
           {type.displayName}
         </h3>

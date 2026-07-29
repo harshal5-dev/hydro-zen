@@ -7,7 +7,8 @@ import { useGetFarmTypesQuery } from "./api/farmTypeApi";
 
 const FarmType = () => {
   const farmTypeResponse = useGetFarmTypesQuery();
-  const { isLoading, data } = farmTypeResponse;
+  const { isLoading, data = {} } = farmTypeResponse;
+  const { farmTypes = [], total = 0 } = data;
 
   return (
     <div className="space-y-6">
@@ -36,7 +37,7 @@ const FarmType = () => {
               </div>
             </div>
             <span className="hidden shrink-0 rounded-full border border-border/50 bg-muted/40 px-3 py-1 text-xs font-medium text-muted-foreground sm:inline-flex">
-              {data?.total} types
+              {total} types
             </span>
           </div>
         </div>
@@ -50,7 +51,7 @@ const FarmType = () => {
         </div>
       ) : (
         <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {data.farmTypes.map((type) => (
+          {farmTypes.map((type) => (
             <FarmTypeCard key={type.id} type={type} />
           ))}
         </div>

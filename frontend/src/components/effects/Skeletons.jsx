@@ -1,5 +1,5 @@
-import { Skeleton } from "@/components/ui/skeleton"
-import { cn } from "@/lib/utils"
+import { Skeleton } from "@/components/ui/skeleton";
+import { cn } from "@/lib/utils";
 
 /** Skeleton placeholder matching the FarmCard layout. */
 export function FarmCardSkeleton() {
@@ -33,33 +33,7 @@ export function FarmCardSkeleton() {
         <Skeleton className="h-3 w-12" />
       </div>
     </div>
-  )
-}
-
-/** Skeleton placeholder matching the FarmTypeCard layout. */
-export function FarmTypeCardSkeleton() {
-  return (
-    <div className="glass-card relative overflow-hidden rounded-2xl py-0">
-      <Skeleton className="h-28 w-full rounded-none" />
-      <div className="px-5 pb-5 pt-8">
-        <div className="flex items-center gap-3">
-          <Skeleton className="size-12 rounded-2xl" />
-          <Skeleton className="h-5 w-32" />
-        </div>
-        <Skeleton className="mt-3 h-3 w-full" />
-        <Skeleton className="mt-2 h-3 w-4/5" />
-        <div className="mt-4 space-y-2.5">
-          {[0, 1, 2].map((i) => (
-            <div key={i} className="space-y-1.5 rounded-xl p-2">
-              <Skeleton className="h-3 w-28" />
-              <Skeleton className="h-3 w-full" />
-              <Skeleton className="h-3 w-5/6" />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  )
+  );
 }
 
 /** Skeleton placeholder matching the SoilTypeCard layout. */
@@ -67,7 +41,7 @@ export function SoilTypeCardSkeleton() {
   return (
     <div className="glass-card relative overflow-hidden rounded-2xl py-0">
       <Skeleton className="h-28 w-full rounded-none" />
-      <div className="px-5 pb-5 pt-8">
+      <div className="px-5 pt-8 pb-5">
         <Skeleton className="h-5 w-36" />
         <Skeleton className="mt-2 h-3 w-full" />
         <Skeleton className="mt-2 h-3 w-4/5" />
@@ -86,20 +60,23 @@ export function SoilTypeCardSkeleton() {
         </div>
       </div>
     </div>
-  )
+  );
 }
 
 /** Renders `count` copies of a skeleton in a grid. */
-export function SkeletonGrid({ count = 4, cols = "sm:grid-cols-2", type = "farm", className }) {
+export function SkeletonGrid({
+  count = 4,
+  cols = "sm:grid-cols-2",
+  type = "farm",
+  className,
+}) {
   const SkeletonCard =
-    type === "soil" ? SoilTypeCardSkeleton
-    : type === "type" ? FarmTypeCardSkeleton
-    : FarmCardSkeleton
+    type === "soil" ? SoilTypeCardSkeleton : FarmCardSkeleton;
   return (
     <div className={cn("grid gap-4", cols, className)}>
       {Array.from({ length: count }).map((_, i) => (
         <SkeletonCard key={i} />
       ))}
     </div>
-  )
+  );
 }

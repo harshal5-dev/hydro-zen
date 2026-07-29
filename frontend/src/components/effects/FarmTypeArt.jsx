@@ -1,4 +1,4 @@
-import { cn } from "@/lib/utils"
+import { cn } from "@/lib/utils";
 
 /**
  * FarmTypeArt — small decorative SVG motifs, one per farm type, used as the
@@ -13,11 +13,11 @@ export default function FarmTypeArt({ variant, className }) {
         {/* sun + rays */}
         <circle cx="150" cy="70" r="26" fill="var(--wheat)" opacity="0.9" />
         {Array.from({ length: 12 }).map((_, i) => {
-          const a = (i / 12) * Math.PI * 2
-          const x1 = 150 + Math.cos(a) * 34
-          const y1 = 70 + Math.sin(a) * 34
-          const x2 = 150 + Math.cos(a) * 46
-          const y2 = 70 + Math.sin(a) * 46
+          const a = (i / 12) * Math.PI * 2;
+          const x1 = 150 + Math.cos(a) * 34;
+          const y1 = 70 + Math.sin(a) * 34;
+          const x2 = 150 + Math.cos(a) * 46;
+          const y2 = 70 + Math.sin(a) * 46;
           return (
             <line
               key={i}
@@ -30,7 +30,7 @@ export default function FarmTypeArt({ variant, className }) {
               strokeLinecap="round"
               opacity="0.7"
             />
-          )
+          );
         })}
         {/* rolling field */}
         <path
@@ -215,7 +215,7 @@ export default function FarmTypeArt({ variant, className }) {
         </g>
       </>
     ),
-  }
+  };
 
   return (
     <svg
@@ -228,5 +228,5 @@ export default function FarmTypeArt({ variant, className }) {
     >
       {art[variant] || art.outdoor}
     </svg>
-  )
+  );
 }

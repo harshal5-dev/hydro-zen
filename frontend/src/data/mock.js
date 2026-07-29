@@ -59,7 +59,7 @@ const farmTypes = [
     icon: "building",
     color: "sky",
   },
-]
+];
 
 const farms = [
   {
@@ -93,7 +93,8 @@ const farms = [
     farmType: "indoor",
     totalArea: 3000,
     areaUnit: "sq_ft",
-    notes: "Warehouse vertical farm with LED lighting. Specializes in microgreens and herbs.",
+    notes:
+      "Warehouse vertical farm with LED lighting. Specializes in microgreens and herbs.",
     isActive: true,
     createdAt: "2025-03-10T14:00:00Z",
     fieldCount: 2,
@@ -117,12 +118,13 @@ const farms = [
     farmType: "greenhouse",
     totalArea: 8000,
     areaUnit: "sq_ft",
-    notes: "Geodesic dome greenhouse. DWC systems for year-round lettuce production.",
+    notes:
+      "Geodesic dome greenhouse. DWC systems for year-round lettuce production.",
     isActive: true,
     createdAt: "2025-04-05T11:00:00Z",
     fieldCount: 2,
   },
-]
+];
 
 const soilTypes = [
   {
@@ -233,7 +235,7 @@ const soilTypes = [
       "Lime to raise pH for most crops. Improve drainage with raised beds. Balance nutrients as peat can tie up nitrogen.",
     color: "clay",
   },
-]
+];
 
 const fields = [
   {
@@ -346,7 +348,7 @@ const fields = [
     cropName: "English Cucumbers",
     status: "harvested",
   },
-]
+];
 
 const stats = {
   totalFarms: 5,
@@ -358,7 +360,7 @@ const stats = {
   harvestedThisMonth: 3,
   averagePh: 6.2,
   averageEc: 1.8,
-}
+};
 
 const recentActivity = [
   {
@@ -396,7 +398,7 @@ const recentActivity = [
     farm: "Riverside Mixed Farm",
     time: "2 days ago",
   },
-]
+];
 
 const systemTypes = [
   {
@@ -549,7 +551,7 @@ const systemTypes = [
     typicalReservoirSize: "5-20L per container",
     color: "wheat",
   },
-]
+];
 
 const cropCategories = [
   {
@@ -662,7 +664,8 @@ const cropCategories = [
     lightRequirement: "medium",
     harvestMethod:
       "Single harvest: pull the entire plant when the root reaches desired size. Check by gently uncovering the top of the root. Harvest window is narrow — roots become woody if left too long.",
-    bestSystems: "DWC (deep media), Drip (coco coir/sand), Ebb & Flow (deep beds)",
+    bestSystems:
+      "DWC (deep media), Drip (coco coir/sand), Ebb & Flow (deep beds)",
     exampleCrops:
       "Radishes, Carrots (short varieties), Beets, Turnips, Potatoes (deep media), Onions (green), Garlic (green)",
     color: "wheat",
@@ -709,9 +712,19 @@ const cropCategories = [
     harvestMethod:
       "Fodder: harvest the entire mat at day 7-10 when grass is 15-20cm tall. Feed the entire mat (roots + greens) to animals. Grain: harvest when seed heads are dry and brown.",
     bestSystems: "Ebb & Flow (fodder trays), NFT (fodder channels)",
-    exampleCrops: "Barley (fodder), Wheat (fodder & grain), Oats (fodder), Rye, Corn (sprouts), Sorghum",
+    exampleCrops:
+      "Barley (fodder), Wheat (fodder & grain), Oats (fodder), Rye, Corn (sprouts), Sorghum",
     color: "wheat",
   },
-]
+];
 
-export { farmTypes, farms, fields, soilTypes, systemTypes, cropCategories, stats, recentActivity }
+export {
+  farmTypes,
+  farms,
+  fields,
+  soilTypes,
+  systemTypes,
+  cropCategories,
+  stats,
+  recentActivity,
+};

@@ -1,5 +1,5 @@
-const setFarmTypeIconAndColor = (farmType) => {
-  switch (farmType.name) {
+const setFarmTypeIconAndColor = (name) => {
+  switch (name) {
     case "outdoor":
       return { icon: "sun", color: "amber" };
     case "greenhouse":
@@ -17,7 +17,7 @@ export const transformGetFarmTypesResponse = (response) => {
   const farmTypes = response.data.map((farmType) => {
     return {
       ...farmType,
-      ...setFarmTypeIconAndColor(farmType),
+      ...setFarmTypeIconAndColor(farmType.name),
     };
   });
   return {

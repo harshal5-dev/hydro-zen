@@ -1,7 +1,7 @@
 import { fetchBaseQuery } from "@reduxjs/toolkit/query";
 
 const rawBaseQuery = fetchBaseQuery({
-  baseUrl: "http://localhost:8084/api/v1",
+  baseUrl: "http://localhost:8083/api/v1",
   credentials: "include",
 });
 

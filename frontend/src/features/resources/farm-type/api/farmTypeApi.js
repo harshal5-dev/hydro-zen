@@ -1,6 +1,6 @@
 import { baseQuery } from "@/lib/api";
 import { createApi } from "@reduxjs/toolkit/query/react";
-import { transformGetFarmTypesResponse } from "../farm-types-utils";
+import { transformGetFarmTypesResponse } from "../farm-type-utils";
 
 export const farmTypeApi = createApi({
   reducerPath: "farmTypeApi",

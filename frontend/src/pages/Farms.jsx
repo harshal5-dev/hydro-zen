@@ -1,7 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "react-router-dom";
 import {
-  IconPlant,
   IconMapPin,
   IconArrowsMoveVertical,
   IconChartDots,
@@ -9,18 +8,13 @@ import {
   IconBuildingWarehouse,
   IconArrowsExchange,
   IconBuilding,
-  IconLeaf,
   IconChevronRight,
-  IconCoin,
   IconPlus,
-  IconBulb,
-  IconDropletFilled,
 } from "@tabler/icons-react";
-import { farms, farmTypes, fields } from "@/data/mock";
+import { farms, fields } from "@/data/mock";
 import { cn } from "@/lib/utils";
 import { useMockLoading } from "@/lib/use-mock-loading";
 import { Badge } from "@/components/ui/badge";
-import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
   Pagination,
@@ -36,7 +30,6 @@ import {
   FieldPlot,
   FarmTypeArt,
   FarmCardSkeleton,
-  FarmTypeCardSkeleton,
 } from "@/components/effects";
 
 const typeMeta = {
@@ -81,7 +74,6 @@ const typeMeta = {
 function FarmCard({ farm }) {
   const meta = typeMeta[farm.farmType] || typeMeta.outdoor;
   const Icon = meta.icon;
-  const typeInfo = farmTypes.find((t) => t.name === farm.farmType);
   const farmFields = fields.filter((f) => f.farmId === farm.id);
   const fieldStatuses = farmFields.map((f) => f.status).filter(Boolean);
 
@@ -93,7 +85,7 @@ function FarmCard({ farm }) {
       {/* Slim art banner */}
       <div className="relative h-20 overflow-hidden">
         <div
-          className={cn("absolute inset-0 bg-gradient-to-br", meta.gradient)}
+          className={cn("absolute inset-0 bg-linear-to-br", meta.gradient)}
         />
         <FarmTypeArt variant={farm.farmType} className="relative size-full" />
         <Badge
@@ -195,108 +187,6 @@ function FarmCard({ farm }) {
   );
 }
 
-function FarmTypeCard({ type }) {
-  const meta = typeMeta[type.name] || typeMeta.outdoor;
-  const Icon = meta.icon;
-
-  const infoRows = [
-    {
-      icon: IconBulb,
-      label: "Key Considerations",
-      value: type.keyConsiderations,
-      chip: meta.bg,
-      text: meta.text,
-    },
-    {
-      icon: IconDropletFilled,
-      label: "Ideal Systems",
-      value: type.idealHydroSystems,
-      chip: "bg-sky-warm/15",
-      text: "text-sky-warm",
-    },
-    {
-      icon: IconCoin,
-      label: "Setup Costs",
-      value: type.commonSetupCosts,
-      chip: "bg-wheat/20",
-      text: "text-wheat",
-    },
-  ];
-
-  return (
-    <Card
-      className={cn(
-        "glass-card texture-paper highlight-edge group relative overflow-hidden py-0 transition-shadow duration-200 hover:shadow-xl",
-        meta.glow
-      )}
-    >
-      {/* Illustration banner */}
-      <div className="relative h-28 overflow-hidden">
-        <div
-          className={cn("absolute inset-0 bg-gradient-to-br", meta.gradient)}
-        />
-        <FarmTypeArt variant={type.name} className="relative size-full" />
-        {/* icon chip overlapping the banner */}
-        <div
-          className={cn(
-            "absolute -bottom-5 left-5 flex size-12 items-center justify-center rounded-2xl ring-4 ring-card",
-            meta.bg
-          )}
-        >
-          <Icon className={cn("size-6", meta.text)} strokeWidth={1.7} />
-        </div>
-        {/* type tag top-right */}
-        <Badge
-          variant={meta.color}
-          className="absolute top-3 right-3 px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase shadow-sm backdrop-blur-sm"
-        >
-          {type.name}
-        </Badge>
-      </div>
-
-      {/* Title + description */}
-      <div className="px-5 pt-8 pb-4">
-        <h3 className="font-heading text-lg font-bold tracking-tight">
-          {type.displayName}
-        </h3>
-        <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-          {type.description}
-        </p>
-
-        {/* Info rows */}
-        <div className="mt-4 space-y-2.5">
-          {infoRows.map((row) => {
-            const RowIcon = row.icon;
-            return (
-              <div key={row.label} className="rounded-xl p-2">
-                <div className="flex items-center gap-2">
-                  <span
-                    className={cn(
-                      "flex size-6 shrink-0 items-center justify-center rounded-md",
-                      row.chip
-                    )}
-                  >
-                    <RowIcon
-                      className={cn("size-3.5", row.text)}
-                      strokeWidth={2}
-                    />
-                  </span>
-                  <span className="text-[11px] font-semibold tracking-wider text-muted-foreground/70 uppercase">
-                    {row.label}
-                  </span>
-                </div>
-                <p className="mt-1 pl-8 text-[12.5px] leading-relaxed text-muted-foreground">
-                  {row.value}
-                </p>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </Card>
-  );
-}
-
 const PAGE_SIZE = 4;
 
 /** Build the page-number list with ellipses, e.g. [1, "...", 4, 5, "...", 9] */
@@ -317,22 +207,16 @@ function buildPageList(current, totalPages) {
 }
 
 export default function Farms() {
-  const [view, setView] = useState("farms");
   const [page, setPage] = useState(1);
 
   // Simulate async loading; resets when the view (tab) changes.
-  const loading = useMockLoading(850, [view]);
+  const loading = useMockLoading(850, []);
 
   const totalPages = Math.ceil(farms.length / PAGE_SIZE);
   const pagedFarms = useMemo(() => {
     const start = (page - 1) * PAGE_SIZE;
     return farms.slice(start, start + PAGE_SIZE);
   }, [page]);
-
-  const handleViewChange = (v) => {
-    setView(v);
-    setPage(1);
-  };
 
   const pageItems = buildPageList(page, totalPages);
 
@@ -365,80 +249,77 @@ export default function Farms() {
         </div>
       </Reveal>
 
-      {/* Farms list — with skeleton loaders + pagination */}
-      {view === "farms" && (
-        <div className="space-y-6">
-          {loading ? (
-            <div className="grid gap-4 sm:grid-cols-2">
-              {Array.from({ length: PAGE_SIZE }).map((_, i) => (
-                <FarmCardSkeleton key={i} />
+      <div className="space-y-6">
+        {loading ? (
+          <div className="grid gap-4 sm:grid-cols-2">
+            {Array.from({ length: PAGE_SIZE }).map((_, i) => (
+              <FarmCardSkeleton key={i} />
+            ))}
+          </div>
+        ) : (
+          <>
+            <div key={`farms-${page}`} className="grid gap-4 sm:grid-cols-2">
+              {pagedFarms.map((farm) => (
+                <FarmCard key={farm.id} farm={farm} />
               ))}
             </div>
-          ) : (
-            <>
-              <div key={`farms-${page}`} className="grid gap-4 sm:grid-cols-2">
-                {pagedFarms.map((farm) => (
-                  <FarmCard key={farm.id} farm={farm} />
-                ))}
+
+            {totalPages > 1 && (
+              <div className="flex flex-col items-center gap-3">
+                <Pagination className="justify-center">
+                  <PaginationContent>
+                    <PaginationItem>
+                      <PaginationPrevious
+                        onClick={() => setPage((p) => Math.max(1, p - 1))}
+                        aria-disabled={page === 1}
+                        className={cn(
+                          page === 1 && "pointer-events-none opacity-40"
+                        )}
+                      />
+                    </PaginationItem>
+
+                    {pageItems.map((item, idx) =>
+                      item === "..." ? (
+                        <PaginationItem key={`e-${idx}`}>
+                          <PaginationEllipsis />
+                        </PaginationItem>
+                      ) : (
+                        <PaginationItem key={item}>
+                          <PaginationLink
+                            isActive={item === page}
+                            onClick={() => setPage(item)}
+                          >
+                            {item}
+                          </PaginationLink>
+                        </PaginationItem>
+                      )
+                    )}
+
+                    <PaginationItem>
+                      <PaginationNext
+                        onClick={() =>
+                          setPage((p) => Math.min(totalPages, p + 1))
+                        }
+                        aria-disabled={page === totalPages}
+                        className={cn(
+                          page === totalPages &&
+                            "pointer-events-none opacity-40"
+                        )}
+                      />
+                    </PaginationItem>
+                  </PaginationContent>
+                </Pagination>
+
+                <p className="text-xs text-muted-foreground">
+                  Showing {(page - 1) * PAGE_SIZE + 1}–
+                  {Math.min(page * PAGE_SIZE, farms.length)} of {farms.length}{" "}
+                  farms
+                </p>
               </div>
-
-              {totalPages > 1 && (
-                <div className="flex flex-col items-center gap-3">
-                  <Pagination className="justify-center">
-                    <PaginationContent>
-                      <PaginationItem>
-                        <PaginationPrevious
-                          onClick={() => setPage((p) => Math.max(1, p - 1))}
-                          aria-disabled={page === 1}
-                          className={cn(
-                            page === 1 && "pointer-events-none opacity-40"
-                          )}
-                        />
-                      </PaginationItem>
-
-                      {pageItems.map((item, idx) =>
-                        item === "..." ? (
-                          <PaginationItem key={`e-${idx}`}>
-                            <PaginationEllipsis />
-                          </PaginationItem>
-                        ) : (
-                          <PaginationItem key={item}>
-                            <PaginationLink
-                              isActive={item === page}
-                              onClick={() => setPage(item)}
-                            >
-                              {item}
-                            </PaginationLink>
-                          </PaginationItem>
-                        )
-                      )}
-
-                      <PaginationItem>
-                        <PaginationNext
-                          onClick={() =>
-                            setPage((p) => Math.min(totalPages, p + 1))
-                          }
-                          aria-disabled={page === totalPages}
-                          className={cn(
-                            page === totalPages &&
-                              "pointer-events-none opacity-40"
-                          )}
-                        />
-                      </PaginationItem>
-                    </PaginationContent>
-                  </Pagination>
-
-                  <p className="text-xs text-muted-foreground">
-                    Showing {(page - 1) * PAGE_SIZE + 1}–
-                    {Math.min(page * PAGE_SIZE, farms.length)} of {farms.length}{" "}
-                    farms
-                  </p>
-                </div>
-              )}
-            </>
-          )}
-        </div>
-      )}
+            )}
+          </>
+        )}
+      </div>
     </div>
   );
 }

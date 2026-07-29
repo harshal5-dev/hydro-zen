@@ -16,12 +16,12 @@ import FarmDetail from "@/pages/FarmDetail";
 import FarmFormPage from "@/pages/FarmFormPage";
 import Fields from "@/pages/Fields";
 import FieldFormPage from "@/pages/FieldFormPage";
-import SoilTypes from "@/pages/SoilTypes";
 import Crops from "@/pages/Crops";
 import Harvest from "@/pages/Harvest";
 import FarmType from "../features/resources/farm-type/FarmType";
 import SystemTypes from "../pages/SystemTypes";
 import CropCategories from "../pages/CropCategories";
+import SoilType from "@/features/resources/soil-type/SoilType";
 
 function App() {
   return (
@@ -66,7 +66,7 @@ function App() {
               path="fields/:fieldId/edit"
               element={<FieldFormPage mode="edit" />}
             />
-            <Route path="soil-types" element={<SoilTypes />} />
+            <Route path="soil-types" element={<SoilType />} />
             <Route path="farm-types" element={<FarmType />} />
             <Route path="system-types" element={<SystemTypes />} />
             <Route path="crop-categories" element={<CropCategories />} />

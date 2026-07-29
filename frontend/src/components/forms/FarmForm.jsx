@@ -1,6 +1,6 @@
-import { useForm } from "react-hook-form"
-import { useNavigate } from "react-router-dom"
-import { toast } from "sonner"
+import { useForm } from "react-hook-form";
+import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import {
   IconPlant,
   IconMapPin,
@@ -16,22 +16,21 @@ import {
   IconSun,
   IconChartArea,
   IconClipboardList,
-} from "@tabler/icons-react"
-import { farmTypes } from "@/data/mock"
-import { cn } from "@/lib/utils"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import { Separator } from "@/components/ui/separator"
-import { Reveal, FarmTypeArt } from "@/components/effects"
+} from "@tabler/icons-react";
+import { cn } from "@/lib/utils";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Button } from "@/components/ui/button";
+import { Separator } from "@/components/ui/separator";
+import { Reveal, FarmTypeArt } from "@/components/effects";
 
 const typeIcons = {
   outdoor: IconSun,
   greenhouse: IconBuildingWarehouse,
   mixed: IconArrowsExchange,
   indoor: IconBuilding,
-}
+};
 
 const typeMeta = {
   outdoor: {
@@ -58,14 +57,14 @@ const typeMeta = {
     bg: "bg-sky-500/10",
     text: "text-sky-600 dark:text-sky-400",
   },
-}
+};
 
 const areaUnits = [
   { value: "sq_ft", label: "Square Feet" },
   { value: "sq_m", label: "Square Meters" },
   { value: "acres", label: "Acres" },
   { value: "hectares", label: "Hectares" },
-]
+];
 
 const emptyDefaults = {
   name: "",
@@ -74,11 +73,11 @@ const emptyDefaults = {
   totalArea: "",
   areaUnit: "sq_ft",
   notes: "",
-}
+};
 
 function FormHeader({ mode }) {
-  const navigate = useNavigate()
-  const isEdit = mode === "edit"
+  const navigate = useNavigate();
+  const isEdit = mode === "edit";
 
   return (
     <div className="mb-6">
@@ -99,25 +98,27 @@ function FormHeader({ mode }) {
           : "Set up a new growing location for your operation."}
       </p>
     </div>
-  )
+  );
 }
 
 /** Live preview panel — reflects the form as the user fills it in. */
 function PreviewPanel({ watch }) {
-  const name = watch("name") || "Your Farm Name"
-  const location = watch("location") || "Location not set"
-  const area = watch("totalArea")
-  const typeId = watch("farmTypeId")
-  const selectedType = farmTypes.find((t) => t.id === typeId)
-  const typeName = selectedType?.name || "outdoor"
-  const meta = typeMeta[typeName] || typeMeta.outdoor
-  const TypeIcon = meta.icon
+  const name = watch("name") || "Your Farm Name";
+  const location = watch("location") || "Location not set";
+  const area = watch("totalArea");
+  const typeId = watch("farmTypeId");
+  const selectedType = farmTypes.find((t) => t.id === typeId);
+  const typeName = selectedType?.name || "outdoor";
+  const meta = typeMeta[typeName] || typeMeta.outdoor;
+  const TypeIcon = meta.icon;
 
   return (
     <div className="glass-card texture-paper highlight-edge sticky top-20 overflow-hidden rounded-2xl">
       {/* Art banner */}
       <div className="relative h-28 overflow-hidden">
-        <div className={cn("absolute inset-0 bg-gradient-to-br", meta.gradient)} />
+        <div
+          className={cn("absolute inset-0 bg-gradient-to-br", meta.gradient)}
+        />
         <FarmTypeArt variant={typeName} className="relative size-full" />
         <div
           className={cn(
@@ -129,8 +130,8 @@ function PreviewPanel({ watch }) {
         </div>
       </div>
 
-      <div className="px-5 pb-5 pt-8">
-        <p className="text-[10px] font-bold uppercase tracking-wider text-muted-foreground/60">
+      <div className="px-5 pt-8 pb-5">
+        <p className="text-[10px] font-bold tracking-wider text-muted-foreground/60 uppercase">
           Live Preview
         </p>
         <h3 className="mt-1 truncate font-heading text-lg font-bold tracking-tight">
@@ -143,7 +144,7 @@ function PreviewPanel({ watch }) {
 
         <div className="mt-4 grid grid-cols-2 gap-2">
           <div className="rounded-xl bg-muted/40 p-2.5">
-            <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
+            <div className="flex items-center gap-1 text-[10px] font-medium tracking-wider text-muted-foreground/70 uppercase">
               <IconChartArea className="size-3" strokeWidth={1.85} />
               Area
             </div>
@@ -152,7 +153,7 @@ function PreviewPanel({ watch }) {
             </p>
           </div>
           <div className="rounded-xl bg-muted/40 p-2.5">
-            <div className="flex items-center gap-1 text-[10px] font-medium uppercase tracking-wider text-muted-foreground/70">
+            <div className="flex items-center gap-1 text-[10px] font-medium tracking-wider text-muted-foreground/70 uppercase">
               <IconClipboardList className="size-3" strokeWidth={1.85} />
               Type
             </div>
@@ -163,7 +164,7 @@ function PreviewPanel({ watch }) {
         </div>
 
         {selectedType && (
-          <div className="mt-3 rounded-xl bg-leaf/5 p-2.5 ring-1 ring-inset ring-leaf/10">
+          <div className="mt-3 rounded-xl bg-leaf/5 p-2.5 ring-1 ring-leaf/10 ring-inset">
             <p className="line-clamp-3 text-[11px] leading-relaxed text-muted-foreground">
               {selectedType.description}
             </p>
@@ -171,12 +172,16 @@ function PreviewPanel({ watch }) {
         )}
       </div>
     </div>
-  )
+  );
 }
 
-export default function FarmForm({ mode = "create", defaultValues = emptyDefaults, farmId }) {
-  const navigate = useNavigate()
-  const isEdit = mode === "edit"
+export default function FarmForm({
+  mode = "create",
+  defaultValues = emptyDefaults,
+  farmId,
+}) {
+  const navigate = useNavigate();
+  const isEdit = mode === "edit";
 
   const {
     register,
@@ -184,22 +189,25 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
     watch,
     setValue,
     formState: { errors, isSubmitting },
-  } = useForm({ defaultValues })
+  } = useForm({ defaultValues });
 
-  const selectedTypeId = watch("farmTypeId")
-  const selectedType = farmTypes.find((t) => t.id === selectedTypeId)
+  const selectedTypeId = watch("farmTypeId");
+  const selectedType = farmTypes.find((t) => t.id === selectedTypeId);
 
   const onSubmit = (data) => {
-    const farmType = farmTypes.find((t) => t.id === data.farmTypeId)
-    const payload = { ...data, farmTypeName: farmType?.displayName }
-    console.log(isEdit ? "Updated farm:" : "New farm:", payload)
-    toast.success(isEdit ? "Farm updated successfully!" : "Farm created successfully!", {
-      description: `${data.name} has been ${isEdit ? "updated" : "added"}.`,
-    })
-    navigate(isEdit && farmId ? `/app/farms/${farmId}` : "/app/farms")
-  }
+    const farmType = farmTypes.find((t) => t.id === data.farmTypeId);
+    const payload = { ...data, farmTypeName: farmType?.displayName };
+    console.log(isEdit ? "Updated farm:" : "New farm:", payload);
+    toast.success(
+      isEdit ? "Farm updated successfully!" : "Farm created successfully!",
+      {
+        description: `${data.name} has been ${isEdit ? "updated" : "added"}.`,
+      }
+    );
+    navigate(isEdit && farmId ? `/app/farms/${farmId}` : "/app/farms");
+  };
 
-  const cancel = () => navigate(-1)
+  const cancel = () => navigate(-1);
 
   return (
     <div>
@@ -219,7 +227,7 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                 <Label htmlFor="name">Farm Name *</Label>
                 <div className="relative">
                   <IconPlant
-                    className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
                     strokeWidth={1.75}
                   />
                   <Input
@@ -238,7 +246,7 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                 <Label htmlFor="location">Location</Label>
                 <div className="relative">
                   <IconMapPin
-                    className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                    className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
                     strokeWidth={1.75}
                   />
                   <Input
@@ -258,15 +266,17 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                 <Label>Farm Type *</Label>
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
                   {farmTypes.map((type) => {
-                    const isSelected = selectedTypeId === type.id
-                    const TypeIcon = typeIcons[type.name] || IconPlant
-                    const meta = typeMeta[type.name]
+                    const isSelected = selectedTypeId === type.id;
+                    const TypeIcon = typeIcons[type.name] || IconPlant;
+                    const meta = typeMeta[type.name];
                     return (
                       <button
                         key={type.id}
                         type="button"
                         onClick={() =>
-                          setValue("farmTypeId", type.id, { shouldValidate: true })
+                          setValue("farmTypeId", type.id, {
+                            shouldValidate: true,
+                          })
                         }
                         className={cn(
                           "group flex flex-col items-center gap-1.5 rounded-xl border-2 px-3 py-3 text-center transition-all duration-200",
@@ -287,26 +297,35 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                         </span>
                         <span
                           className={cn(
-                            "text-[11px] font-medium leading-tight",
-                            isSelected ? "text-foreground" : "text-muted-foreground"
+                            "text-[11px] leading-tight font-medium",
+                            isSelected
+                              ? "text-foreground"
+                              : "text-muted-foreground"
                           )}
                         >
                           {type.displayName.split(" / ")[0]}
                         </span>
                       </button>
-                    )
+                    );
                   })}
                 </div>
                 <input
                   type="hidden"
-                  {...register("farmTypeId", { required: "Farm type is required" })}
+                  {...register("farmTypeId", {
+                    required: "Farm type is required",
+                  })}
                 />
                 {errors.farmTypeId && (
-                  <p className="text-xs text-red-500">{errors.farmTypeId.message}</p>
+                  <p className="text-xs text-red-500">
+                    {errors.farmTypeId.message}
+                  </p>
                 )}
                 {selectedType && (
-                  <div className="flex items-start gap-2 rounded-lg bg-leaf/5 px-3 py-2 ring-1 ring-inset ring-leaf/10">
-                    <IconPlant className="mt-0.5 size-4 shrink-0 text-leaf" strokeWidth={1.75} />
+                  <div className="flex items-start gap-2 rounded-lg bg-leaf/5 px-3 py-2 ring-1 ring-leaf/10 ring-inset">
+                    <IconPlant
+                      className="mt-0.5 size-4 shrink-0 text-leaf"
+                      strokeWidth={1.75}
+                    />
                     <p className="text-xs leading-relaxed text-muted-foreground">
                       {selectedType.description}
                     </p>
@@ -323,7 +342,7 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                   <Label htmlFor="totalArea">Total Area *</Label>
                   <div className="relative">
                     <IconArrowsMoveVertical
-                      className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      className="absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground"
                       strokeWidth={1.75}
                     />
                     <Input
@@ -340,7 +359,9 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                     />
                   </div>
                   {errors.totalArea && (
-                    <p className="text-xs text-red-500">{errors.totalArea.message}</p>
+                    <p className="text-xs text-red-500">
+                      {errors.totalArea.message}
+                    </p>
                   )}
                 </div>
 
@@ -363,13 +384,17 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                       ))}
                     </select>
                     <svg
-                      className="pointer-events-none absolute right-2.5 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
+                      className="pointer-events-none absolute top-1/2 right-2.5 size-4 -translate-y-1/2 text-muted-foreground"
                       viewBox="0 0 24 24"
                       fill="none"
                       stroke="currentColor"
                       strokeWidth="2"
                     >
-                      <path d="m6 9 6 6 6-6" strokeLinecap="round" strokeLinejoin="round" />
+                      <path
+                        d="m6 9 6 6 6-6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
                     </svg>
                   </div>
                 </div>
@@ -379,7 +404,7 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
                 <Label htmlFor="notes">Notes</Label>
                 <div className="relative">
                   <IconNote
-                    className="absolute left-3 top-2.5 size-4 text-muted-foreground"
+                    className="absolute top-2.5 left-3 size-4 text-muted-foreground"
                     strokeWidth={1.75}
                   />
                   <Textarea
@@ -394,7 +419,12 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
             </Reveal>
 
             <div className="flex flex-col-reverse gap-2 border-t border-border/40 pt-4 sm:flex-row sm:justify-end">
-              <Button type="button" variant="outline" onClick={cancel} className="gap-1.5">
+              <Button
+                type="button"
+                variant="outline"
+                onClick={cancel}
+                className="gap-1.5"
+              >
                 <IconX className="size-4" strokeWidth={2} />
                 Cancel
               </Button>
@@ -417,5 +447,5 @@ export default function FarmForm({ mode = "create", defaultValues = emptyDefault
         </div>
       </div>
     </div>
-  )
+  );
 }
