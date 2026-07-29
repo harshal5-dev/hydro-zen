@@ -11,6 +11,7 @@ import (
 type Querier interface {
 	CreateFarm(ctx context.Context, arg CreateFarmParams) (Farm, error)
 	ListFarmTypes(ctx context.Context) ([]FarmType, error)
+	ListGrowSystemTypes(ctx context.Context) ([]GrowSystemType, error)
 	ListSoilTypes(ctx context.Context) ([]SoilType, error)
 }
 

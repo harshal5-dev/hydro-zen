@@ -11,17 +11,17 @@ type SoilTypeService interface {
 }
 
 type SoilTypeServiceImpl struct {
-	repo repository.SoilTypesRepository
+	soilTypeRepo repository.SoilTypesRepository
 }
 
 func NewSoilTypeService(repo repository.SoilTypesRepository) SoilTypeService {
 	return &SoilTypeServiceImpl{
-		repo: repo,
+		soilTypeRepo: repo,
 	}
 }
 
 func (s *SoilTypeServiceImpl) ListSoilTypes(ctx context.Context) ([]SoilTypeRes, error) {
-	soilTypes, err := s.repo.ListSoilTypes(ctx)
+	soilTypes, err := s.soilTypeRepo.ListSoilTypes(ctx)
 	if err != nil {
 		return nil, err
 	}

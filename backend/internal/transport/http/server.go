@@ -40,5 +40,6 @@ func (server *Server) configureModules() {
 		newSystemModule(server.healthCheck),
 		newFarmTypesModule(server.container.Handlers.FarmTypes),
 		newSoilTypesModule(server.container.Handlers.SoilTypes),
+		newGrowSystemTypeModule(server.container.Handlers.GrowSystemTypes),
 	}
 }

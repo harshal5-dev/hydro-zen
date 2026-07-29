@@ -26,7 +26,7 @@ CREATE TABLE soil_types (
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
 
-CREATE TABLE system_types (
+CREATE TABLE grow_system_types (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     name VARCHAR(109) UNIQUE NOT NULL,
     display_name VARCHAR(200) NOT NULL,
@@ -102,7 +102,7 @@ CREATE TABLE grow_systems (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     farm_id UUID NOT NULL REFERENCES farms(id) ON DELETE CASCADE,
     -- tenant_id UUID NOT NULL REFERENCES tenants(id) ON DELETE CASCADE,
-    system_type_id UUID NOT NULL REFERENCES system_types(id),
+    system_type_id UUID NOT NULL REFERENCES grow_system_types(id),
     name VARCHAR(255) NOT NULL,
     grow_medium VARCHAR(100),
     reservoir_volume_liters DECIMAL(10,2),

@@ -2,7 +2,7 @@ package httptransport
 
 import (
 	"github.com/gin-gonic/gin"
-	farmtype "github.com/harshal5-dev/hydro-zen/backend/internal/farm_type"
+	farmtype "github.com/harshal5-dev/hydro-zen/backend/internal/modules/farm_type"
 )
 
 type FarmTypesModule struct {

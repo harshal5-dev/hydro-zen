@@ -100,22 +100,7 @@ type GrowSystem struct {
 	UpdatedAt             time.Time
 }
 
-type SoilType struct {
-	ID                uuid.UUID
-	Name              string
-	DisplayName       string
-	Description       *string
-	WaterRetention    string
-	Drainage          string
-	PhRange           *string
-	NutrientRetention *string
-	BestFor           *string
-	Challenges        *string
-	AmendmentsNeeded  *string
-	CreatedAt         time.Time
-}
-
-type SystemType struct {
+type GrowSystemType struct {
 	ID                   uuid.UUID
 	Name                 string
 	DisplayName          string
@@ -135,4 +120,19 @@ type SystemType struct {
 	PlantsPerSqMeter     *string
 	TypicalReservoirSize *string
 	CreatedAt            time.Time
+}
+
+type SoilType struct {
+	ID                uuid.UUID
+	Name              string
+	DisplayName       string
+	Description       *string
+	WaterRetention    string
+	Drainage          string
+	PhRange           *string
+	NutrientRetention *string
+	BestFor           *string
+	Challenges        *string
+	AmendmentsNeeded  *string
+	CreatedAt         time.Time
 }

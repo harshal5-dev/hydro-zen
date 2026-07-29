@@ -2,7 +2,7 @@ package httptransport
 
 import (
 	"github.com/gin-gonic/gin"
-	soiltype "github.com/harshal5-dev/hydro-zen/backend/internal/soil_type"
+	soiltype "github.com/harshal5-dev/hydro-zen/backend/internal/modules/soil_type"
 )
 
 type SoilTypesModule struct {
