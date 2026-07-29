@@ -3,6 +3,7 @@ import {
   IconBuildingWarehouse,
   IconSun,
   IconBuilding,
+  IconStack2,
 } from "@tabler/icons-react";
 
 export const typeMeta = {
@@ -41,5 +42,14 @@ export const typeMeta = {
     text: "text-sky-600 dark:text-sky-400",
     border: "border-sky-500/20",
     glow: "shadow-sky-500/10",
+  },
+  vertical: {
+    icon: IconStack2,
+    color: "indigo",
+    gradient: "from-indigo-500/25 via-indigo-400/10 to-transparent",
+    bg: "bg-indigo-500/10",
+    text: "text-indigo-600 dark:text-indigo-400",
+    border: "border-indigo-500/20",
+    glow: "shadow-indigo-500/10",
   },
 };

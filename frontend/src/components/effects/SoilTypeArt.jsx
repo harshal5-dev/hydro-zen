@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils"
  * header banner of each soil-type card. Each draws a distinctive cross-section
  * / texture. Uses the earthy CSS color vars so it adapts to light/dark.
  *
- * `variant`: "sandy_loam" | "clay" | "silt" | "loam" | "chalky" | "peaty"
+ * `variant`: "sandy" | "sandy_loam" | "clay" | "clay_loam" | "silt" | "loam" | "chalky" | "peaty"
  */
 export default function SoilTypeArt({ variant, className }) {
   const art = {
@@ -29,6 +29,33 @@ export default function SoilTypeArt({ variant, className }) {
         </g>
       </>
     ),
+    sandy: (
+      <>
+        {/* warm sun */}
+        <circle cx="200" cy="38" r="18" fill="var(--wheat)" opacity="0.85" />
+        {Array.from({ length: 8 }).map((_, i) => {
+          const a = (i / 8) * Math.PI * 2;
+          const x1 = 200 + Math.cos(a) * 24;
+          const y1 = 38 + Math.sin(a) * 24;
+          const x2 = 200 + Math.cos(a) * 32;
+          const y2 = 38 + Math.sin(a) * 32;
+          return (
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+              stroke="var(--wheat)" strokeWidth="2" strokeLinecap="round" opacity="0.6" />
+          );
+        })}
+        {/* loose, gritty surface */}
+        <path d="M0,90 C50,84 100,88 160,82 C200,78 220,84 240,80 L240,120 L0,120 Z"
+          fill="var(--wheat)" opacity="0.35" />
+        {/* deep scattered coarse grains */}
+        <g fill="var(--wheat)" opacity="0.55">
+          {grains(15, 240, 120, 40, 7)}
+        </g>
+        <g fill="var(--clay)" opacity="0.35">
+          {grains(10, 240, 120, 20, 4)}
+        </g>
+      </>
+    ),
     clay: (
       <>
         {/* sun */}
@@ -47,6 +74,30 @@ export default function SoilTypeArt({ variant, className }) {
           <path d="M150,78 L118,112" />
           <path d="M195,76 L222,110" />
           <path d="M222,76 L193,110" />
+        </g>
+      </>
+    ),
+    clay_loam: (
+      <>
+        <circle cx="200" cy="42" r="13" fill="var(--wheat)" opacity="0.65" />
+        {/* balanced clay-loam body */}
+        <path d="M0,72 C70,64 150,74 240,68 L240,120 L0,120 Z"
+          fill="var(--clay)" opacity="0.35" />
+        <path d="M0,90 C70,86 150,92 240,88 L240,120 L0,120 Z"
+          fill="var(--clay-deep)" opacity="0.2" />
+        {/* mixed crumb structure */}
+        <g opacity="0.8">
+          {grains(15, 240, 120, 28, 4.5, "var(--clay)")}
+          {grains(10, 240, 120, 22, 3, "var(--sage)")}
+          {grains(8, 240, 120, 18, 2.5, "var(--wheat)")}
+        </g>
+        {/* sunburst motif for heavy-feeder energy */}
+        <g transform="translate(60,82)" stroke="var(--clay)" strokeWidth="1.5" opacity="0.4" fill="none">
+          <circle cx="0" cy="0" r="8" />
+          {[0, 45, 90, 135, 180, 225, 270, 315].map((deg, i) => (
+            <line key={deg} x1="0" y1="0" x2={8 * Math.cos(deg * Math.PI / 180)} y2={8 * Math.sin(deg * Math.PI / 180)}
+              strokeWidth="2" strokeLinecap="round" />
+          ))}
         </g>
       </>
     ),

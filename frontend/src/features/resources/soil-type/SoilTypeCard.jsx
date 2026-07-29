@@ -5,17 +5,36 @@ import {
   IconAlertTriangle,
   IconCircleCheck,
   IconDroplet,
+  IconDropletFilled,
+  IconDropletOff,
+  IconFeather,
   IconFlask,
+  IconFlower,
   IconGauge,
   IconLeaf,
-  IconShovel,
+  IconMountain,
+  IconPlant,
+  IconSeeding,
+  IconTrees,
 } from "@tabler/icons-react";
 import { soilTypeMeta } from "./soil-type-constant";
 import SoilTypeLevelMeter from "./SoilTypeLevelMeter";
 import InfoBlock from "./InfoBlock";
 
+const soilIcons = {
+  loamy: IconPlant,
+  sandy: IconDropletOff,
+  sandy_loam: IconFlower,
+  clay: IconDropletFilled,
+  clay_loam: IconSeeding,
+  silt: IconFeather,
+  chalky: IconMountain,
+  peaty: IconTrees,
+};
+
 const SoilTypeCard = ({ type }) => {
-  const meta = soilTypeMeta[type.name] || soilTypeMeta.loam;
+  const meta = soilTypeMeta[type.name] || soilTypeMeta.loamy;
+  const SoilIcon = soilIcons[type.name] || IconPlant;
 
   return (
     <div className="glass-card texture-paper highlight-edge group relative overflow-hidden rounded-2xl py-0 transition-shadow duration-200 hover:shadow-xl">
@@ -32,7 +51,7 @@ const SoilTypeCard = ({ type }) => {
             meta.bg
           )}
         >
-          <IconShovel className={cn("size-6", meta.text)} strokeWidth={1.7} />
+          <SoilIcon className={cn("size-6", meta.text)} strokeWidth={1.7} />
         </div>
         {/* pH tag */}
         <Badge className="absolute top-3 right-3 bg-background/70 px-2.5 py-0.5 font-mono text-[10px] font-bold text-foreground backdrop-blur-sm">

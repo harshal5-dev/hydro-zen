@@ -235,6 +235,82 @@ INSERT INTO system_types (name, display_name, description, how_it_works, water_f
     '5-20L per container'
 );
 
+INSERT INTO system_types (name, display_name, description, how_it_works, water_flow_type, pump_required, air_pump_required, growing_medium_needed, failure_risk, failure_window_hours, ideal_crops, unsuitable_crops, maintenance_level, setup_complexity, cost_level, plants_per_sq_meter, typical_reservoir_size) VALUES
+(
+    'dutch_bucket',
+    'Dutch Bucket (Bato Bucket)',
+    'Individual buckets filled with growing medium (perlite, expanded clay, or coco coir), each with a drip emitter at the top and a drain at the bottom. Buckets connect to a common return line. The standard commercial system for vine crops — tomatoes, peppers, cucumbers, eggplants.',
+    'Each bucket holds 10-15L of growing medium with one or two plants per bucket. A drip line feeds nutrient solution to the top of each bucket on a timer. Excess solution drains through a siphon elbow at the bottom, leaving a small reservoir (1-2cm) for insurance against pump failure. Drain lines from all buckets join a common return to the main reservoir. Buckets are spaced 40-60cm apart on a bench or floor.',
+    'timed',
+    true,
+    false,
+    'required',
+    'low',
+    '24-48 hours',
+    'Large fruiting vine crops: tomatoes (all varieties), peppers (bell, chili), cucumbers (slicing, pickling), eggplants, melons, squash. Long-season crops needing root support and space.',
+    'Leafy greens: lettuce, spinach (overkill, NFT/DWC is better). Microgreens (wrong scale). Short-cycle crops (waste of infrastructure). Root vegetables (medium-bound, awkward harvest).',
+    'medium',
+    'intermediate',
+    'medium',
+    '2-4 per bucket',
+    '100-1000L per system'
+),
+(
+    'wick',
+    'Wick System (Passive Capillary)',
+    'The simplest possible system with no pumps or electricity. A wick (cotton rope, felt, or nylon) draws nutrient solution from a reservoir up into the growing medium by capillary action. Plants sit in growing medium above the reservoir, and roots absorb nutrients as needed.',
+    'A reservoir sits below the grow container. One or more wicks run from the reservoir through holes into the growing medium. The wick draws up solution through capillary action — similar to how a candle wick draws wax. Water moves slowly and continuously. As the plant drinks, more solution is wicked up. No timers, no electricity, no moving parts. Reservoir needs refilling every 5-14 days depending on plant size.',
+    'static',
+    false,
+    false,
+    'required',
+    'low',
+    '48+ hours',
+    'Small herbs: basil, parsley, cilantro, chives. Small leafy greens: lettuce (small varieties). Ornamental houseplants. Educational/demonstration projects. Beginner''s first hydro system.',
+    'Large fruiting plants: tomatoes, peppers (roots outgrow wick capacity). Heavy feeders: corn, squash. Fast-growing large plants (wick can''t supply enough water). Multiple plants per wick (competes for water).',
+    'low',
+    'beginner',
+    'low',
+    '2-4 per container',
+    '2-10L per container'
+);
+
+INSERT INTO farm_types (name, display_name, description, key_considerations, ideal_hydro_systems, common_setup_costs) VALUES
+(
+    'vertical',
+    'Vertical Farm',
+    'A multi-tier or wall-mounted growing system that stacks growing area vertically to maximize production per square foot of floor space. Uses shelving racks, tower systems, or wall panels with integrated lighting and irrigation.',
+    'High plant density requires excellent airflow between tiers. LED light spacing is critical — each tier needs its own lighting. Gravity-based irrigation with catchment at bottom tier. Structural load: water weighs 1kg/L — racks must support full weight. Accessibility for harvesting upper tiers can be challenging. Automation (timers, sensors) becomes more valuable with scale.',
+    'NFT (vertical channels), Aeroponics (towers), Drip (vertical towers), DWC (stacked raft tanks)',
+    'Racking/shelving: $500-3000. LED per tier: $100-500/tier. Vertical towers: $100-500 each. Plumbing manifold: $100-500. Environmental control: $500-3000.'
+);
+
+INSERT INTO soil_types (name, display_name, description, water_retention, drainage, ph_range, nutrient_retention, best_for, challenges, amendments_needed) VALUES
+(
+    'peaty',
+    'Peaty Soil',
+    'Dark brown to black soil with very high organic matter content (30%+). Spongy and moisture-retentive — can hold several times its weight in water. Naturally acidic. Common in former wetlands and peat bogs. Excellent for acid-loving plants.',
+    'high',
+    'poor',
+    '3.5-5.5',
+    'medium',
+    'Blueberries, cranberries, rhododendrons, azaleas, camellias, potatoes (prefer slightly acidic). Seed starting mixes (as a component).',
+    'Very acidic — most vegetables won''t grow without pH adjustment (lime). Can become waterlogged in wet conditions. Dries out and becomes hydrophobic if allowed to completely dry (difficult to re-wet). Environmental concern — peat mining is unsustainable.',
+    'Add lime or dolomite to raise pH for most crops. Mix with sand for drainage. Supplement with balanced fertilizer (peat is low in nutrients). Consider sustainable alternatives: coconut coir as a peat substitute.'
+),
+(
+    'chalky',
+    'Chalky Soil',
+    'Alkaline soil formed over limestone or chalk bedrock. Pale in color, often stony, with visible white chalk fragments. Free-draining but very alkaline — locks up certain nutrients (iron, manganese) making them unavailable to plants.',
+    'low',
+    'excellent',
+    '7.0-8.5',
+    'low',
+    'Alkaline-loving plants: lavender, rosemary, thyme (Mediterranean herbs). Brassicas: cabbage, broccoli, cauliflower (clubroot-resistant in alkaline soil). Clematis, lilac, dianthus. Root vegetables in raised beds with imported soil.',
+    'Chlorosis (yellowing leaves) common due to iron/manganese lockout from high pH. Very fast draining — dries out quickly. Often shallow, stony, and poor for deep-rooted crops. Extremely difficult to lower pH significantly — buffering capacity is very high.',
+    'Add generous organic matter and acidic compost (pine needles, oak leaves). Use acidifying fertilizers (ammonium sulfate). Grow acid-loving plants in containers with ericaceous compost. Raised beds with imported soil for most vegetables. Accept the alkalinity and choose adapted plants.'
+);
+
 -- ============================================================
 -- Seed Data: Crop Categories
 -- ============================================================

@@ -7,7 +7,6 @@ import { useGetSoilTypesQuery } from "./api/soilTypeApi";
 
 const SoilType = () => {
   const soilResponse = useGetSoilTypesQuery();
-  console.log("soilResponse", soilResponse);
   const { isLoading, data = {} } = soilResponse;
   const { soilTypes = [], total = 0 } = data;
 

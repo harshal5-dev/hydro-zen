@@ -1,19 +1,23 @@
 const setSoilTypeColor = (soilType) => {
   switch (soilType.name) {
+    case "loamy":
+      return "leaf";
+    case "sandy":
+      return "amber";
     case "sandy_loam":
       return "wheat";
     case "clay":
       return "clay";
+    case "clay_loam":
+      return "rose";
     case "silt":
       return "sky";
-    case "loam":
-      return "leaf";
     case "chalky":
-      return "sky-warm";
+      return "stone";
     case "peaty":
       return "clay-deep";
     default:
-      return "amber";
+      return "leaf";
   }
 };
 

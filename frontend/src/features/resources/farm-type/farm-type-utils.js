@@ -8,6 +8,8 @@ const setFarmTypeIconAndColor = (name) => {
       return { icon: "arrows-exchange", color: "violet" };
     case "indoor":
       return { icon: "building", color: "sky" };
+    case "vertical":
+      return { icon: "stack-2", color: "indigo" };
     default:
       return { icon: "sun", color: "amber" };
   }

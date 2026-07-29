@@ -1,7 +1,9 @@
 export const SoilTypeLevelStyles = {
   low: { color: "bg-clay", text: "text-clay", pct: 33 },
+  "low-medium": { color: "bg-amber-400", text: "text-amber-600 dark:text-amber-400", pct: 42 },
   medium: { color: "bg-wheat", text: "text-wheat", pct: 66 },
   moderate: { color: "bg-wheat", text: "text-wheat", pct: 55 },
+  "medium-high": { color: "bg-leaf/60", text: "text-leaf", pct: 80 },
   high: { color: "bg-leaf", text: "text-leaf", pct: 100 },
   poor: { color: "bg-clay", text: "text-clay", pct: 25 },
   good: { color: "bg-leaf", text: "text-leaf", pct: 75 },
@@ -9,6 +11,16 @@ export const SoilTypeLevelStyles = {
 };
 
 export const soilTypeMeta = {
+  loamy: {
+    gradient: "from-leaf/25 via-leaf/10 to-transparent",
+    bg: "bg-leaf/15",
+    text: "text-leaf",
+  },
+  sandy: {
+    gradient: "from-amber-500/25 via-amber-400/10 to-transparent",
+    bg: "bg-amber-500/10",
+    text: "text-amber-600 dark:text-amber-400",
+  },
   sandy_loam: {
     gradient: "from-wheat/25 via-wheat/10 to-transparent",
     bg: "bg-wheat/15",
@@ -19,20 +31,20 @@ export const soilTypeMeta = {
     bg: "bg-clay/15",
     text: "text-clay",
   },
-  silt: {
-    gradient: "from-sky-warm/25 via-sky-warm/10 to-transparent",
-    bg: "bg-sky-warm/15",
-    text: "text-sky-warm",
+  clay_loam: {
+    gradient: "from-rose-500/20 via-rose-400/8 to-transparent",
+    bg: "bg-rose-500/10",
+    text: "text-rose-600 dark:text-rose-400",
   },
-  loam: {
-    gradient: "from-leaf/25 via-leaf/10 to-transparent",
-    bg: "bg-leaf/15",
-    text: "text-leaf",
+  silt: {
+    gradient: "from-sky-500/20 via-sky-400/8 to-transparent",
+    bg: "bg-sky-500/10",
+    text: "text-sky-600 dark:text-sky-400",
   },
   chalky: {
-    gradient: "from-sky-warm/20 via-sky-warm/8 to-transparent",
-    bg: "bg-sky-warm/15",
-    text: "text-sky-warm",
+    gradient: "from-stone-400/25 via-stone-300/10 to-transparent",
+    bg: "bg-stone-400/15",
+    text: "text-stone-600 dark:text-stone-400",
   },
   peaty: {
     gradient: "from-soil/30 via-clay-deep/10 to-transparent",
