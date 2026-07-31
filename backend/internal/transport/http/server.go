@@ -11,7 +11,6 @@ type Server struct {
 	config    config.Config
 	container *app.Container
 	router    *gin.Engine
-	modules   []RouteModule
 }
 
 func NewServer(container *app.Container) *Server {
@@ -19,8 +18,6 @@ func NewServer(container *app.Container) *Server {
 		config:    container.Config,
 		container: container,
 	}
-
-	server.configureModules()
 
 	router := gin.Default()
 	router.Use(middlewares.CorsMiddleware(server.config))
@@ -33,13 +30,4 @@ func NewServer(container *app.Container) *Server {
 
 func (server *Server) Start() error {
 	return server.router.Run(server.config.ServerAddress)
-}
-
-func (server *Server) configureModules() {
-	server.modules = []RouteModule{
-		newSystemModule(server.healthCheck),
-		newFarmTypesModule(server.container.Handlers.FarmTypes),
-		newSoilTypesModule(server.container.Handlers.SoilTypes),
-		newGrowSystemTypeModule(server.container.Handlers.GrowSystemTypes),
-	}
 }
