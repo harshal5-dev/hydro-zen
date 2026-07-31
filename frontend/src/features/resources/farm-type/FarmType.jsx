@@ -1,14 +1,59 @@
 import { Link } from "react-router-dom";
-import { IconArrowLeft, IconBuildingWarehouse } from "@tabler/icons-react";
+import { IconArrowLeft, IconBuildingWarehouse, IconStack3 } from "@tabler/icons-react";
 import { Reveal } from "@/components/effects";
+import ResourceExplorer from "@/components/layout/ResourceExplorer";
+import QueryState from "@/components/shared/query-state";
+import { Empty } from "@/components/ui/empty";
+import { cn } from "@/lib/utils";
+import { typeMeta } from "@/constant/global";
+import { useGetFarmTypesQuery } from "./api/farmTypeApi";
 import FarmTypeCard from "./FarmTypeCard";
 import FarmTypeCardSkeleton from "./FarmTypeCardSkeleton";
-import { useGetFarmTypesQuery } from "./api/farmTypeApi";
 
 const FarmType = () => {
   const farmTypeResponse = useGetFarmTypesQuery();
-  const { isLoading, data = {} } = farmTypeResponse;
+  const { data = {} } = farmTypeResponse;
   const { farmTypes = [], total = 0 } = data;
+
+  const renderListItem = ({ item, active, onSelect }) => {
+    const meta = typeMeta[item.name] || typeMeta.outdoor;
+    const Icon = meta.icon;
+    return (
+      <button
+        key={item.id}
+        onClick={() => onSelect(item.id)}
+        className={cn(
+          "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-150",
+          active
+            ? "bg-leaf/10 ring-1 ring-inset ring-leaf/20"
+            : "hover:bg-muted/50"
+        )}
+      >
+        <span
+          className={cn(
+            "flex size-9 shrink-0 items-center justify-center rounded-lg",
+            meta.bg
+          )}
+        >
+          <Icon className={cn("size-5", meta.text)} strokeWidth={1.85} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p
+            className={cn(
+              "truncate text-sm font-semibold capitalize",
+              active ? "text-foreground" : "text-foreground/80"
+            )}
+          >
+            {item.displayName?.split(" / ")[0] || item.name}
+          </p>
+          <p className="truncate text-[11px] text-muted-foreground capitalize">
+            {item.name} · {item.color}
+          </p>
+        </div>
+        {active && <span className="size-2 shrink-0 rounded-full bg-leaf" />}
+      </button>
+    );
+  };
 
   return (
     <div className="space-y-6">
@@ -31,8 +76,8 @@ const FarmType = () => {
                   Farm Types
                 </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Explore every growing environment — from open fields to
-                  greenhouses, indoor warehouses, and mixed setups.
+                  Browse every growing environment on the left — click any to see
+                  its full profile. No scrolling required.
                 </p>
               </div>
             </div>
@@ -43,19 +88,52 @@ const FarmType = () => {
         </div>
       </Reveal>
 
-      {isLoading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 4 }).map((_, i) => (
-            <FarmTypeCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {farmTypes.map((type) => (
-            <FarmTypeCard key={type.id} type={type} />
-          ))}
-        </div>
-      )}
+      <QueryState
+        query={farmTypeResponse}
+        data={farmTypes}
+        entity="farm types"
+        loading={
+          <ResourceExplorer
+            items={[]}
+            isLoading
+            skeletonCount={4}
+            renderListItem={renderListItem}
+            renderDetail={() => null}
+            ListSkeleton={() => (
+              <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
+                <div className="size-9 animate-pulse rounded-lg bg-muted" />
+                <div className="flex-1 space-y-1.5">
+                  <div className="h-3.5 w-24 animate-pulse rounded bg-muted" />
+                  <div className="h-3 w-28 animate-pulse rounded bg-muted" />
+                </div>
+              </div>
+            )}
+            DetailSkeleton={() => <FarmTypeCardSkeleton />}
+          />
+        }
+        empty={
+          <Empty className="py-20">
+            <div className="flex size-12 items-center justify-center rounded-xl bg-muted text-muted-foreground">
+              <IconStack3 className="size-6" strokeWidth={1.5} />
+            </div>
+            <p className="text-sm font-medium">No farm types found</p>
+            <p className="text-xs text-muted-foreground">
+              Farm types will appear here once they&apos;re added.
+            </p>
+          </Empty>
+        }
+      >
+        <ResourceExplorer
+          items={farmTypes}
+          isLoading={false}
+          skeletonCount={4}
+          renderListItem={renderListItem}
+          renderDetail={(item) => <FarmTypeCard type={item} />}
+          ListSkeleton={() => null}
+          DetailSkeleton={() => <FarmTypeCardSkeleton />}
+          emptyState="No farm types found."
+        />
+      </QueryState>
     </div>
   );
 };

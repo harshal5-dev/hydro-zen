@@ -21,6 +21,7 @@ import {
   SoilTypeCardSkeleton,
 } from "@/components/effects";
 import LevelMeter, { levelMeta } from "@/components/effects/LevelMeter";
+import ResourceExplorer from "@/components/layout/ResourceExplorer";
 
 const meta = {
   leaf: {
@@ -224,6 +225,33 @@ function CropCategoryCard({ category }) {
 export default function CropCategories() {
   const loading = useMockLoading(700);
 
+  const renderListItem = ({ item, active, onSelect }) => {
+    const m = meta[item.color] || meta.leaf;
+    return (
+      <button
+        key={item.id}
+        onClick={() => onSelect(item.id)}
+        className={cn(
+          "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-150",
+          active ? "bg-leaf/10 ring-1 ring-inset ring-leaf/20" : "hover:bg-muted/50"
+        )}
+      >
+        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", m.bg)}>
+          <IconSeedling className={cn("size-5", m.text)} strokeWidth={1.85} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={cn("truncate text-sm font-semibold", active ? "text-foreground" : "text-foreground/80")}>
+            {item.displayName}
+          </p>
+          <p className="truncate text-[11px] text-muted-foreground">
+            pH {item.typicalPhMin}–{item.typicalPhMax} · {item.growthDurationDays}d cycle
+          </p>
+        </div>
+        {active && <span className="size-2 shrink-0 rounded-full bg-leaf" />}
+      </button>
+    );
+  };
+
   return (
     <div className="space-y-6">
       <Reveal duration={450}>
@@ -245,8 +273,8 @@ export default function CropCategories() {
                   Crop Categories
                 </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Ideal pH, EC, light, and harvest methods for every kind of
-                  crop you can grow.
+                  Browse all crop categories on the left — click any to see its
+                  full profile. No scrolling required.
                 </p>
               </div>
             </div>
@@ -257,19 +285,24 @@ export default function CropCategories() {
         </div>
       </Reveal>
 
-      {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <SoilTypeCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {cropCategories.map((category) => (
-            <CropCategoryCard key={category.id} category={category} />
-          ))}
-        </div>
-      )}
+      <ResourceExplorer
+        items={cropCategories}
+        isLoading={loading}
+        skeletonCount={7}
+        renderListItem={renderListItem}
+        renderDetail={(item) => <CropCategoryCard category={item} />}
+        ListSkeleton={() => (
+          <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
+            <div className="size-9 animate-pulse rounded-lg bg-muted" />
+            <div className="flex-1 space-y-1.5">
+              <div className="h-3.5 w-24 animate-pulse rounded bg-muted" />
+              <div className="h-3 w-32 animate-pulse rounded bg-muted" />
+            </div>
+          </div>
+        )}
+        DetailSkeleton={() => <SoilTypeCardSkeleton />}
+        emptyState="No crop categories found."
+      />
     </div>
   );
 }

@@ -20,6 +20,7 @@ import { useMockLoading } from "@/lib/use-mock-loading"
 import { Badge } from "@/components/ui/badge"
 import { Reveal, SystemTypeArt, SoilTypeCardSkeleton } from "@/components/effects"
 import LevelMeter, { levelMeta } from "@/components/effects/LevelMeter"
+import ResourceExplorer from "@/components/layout/ResourceExplorer"
 
 const meta = {
   sky: { gradient: "from-sky-warm/25 via-sky-warm/10 to-transparent", bg: "bg-sky-warm/15", text: "text-sky-warm" },
@@ -135,6 +136,33 @@ function SystemTypeCard({ type }) {
 export default function SystemTypes() {
   const loading = useMockLoading(700)
 
+  const renderListItem = ({ item, active, onSelect }) => {
+    const m = meta[item.color] || meta.sky
+    return (
+      <button
+        key={item.id}
+        onClick={() => onSelect(item.id)}
+        className={cn(
+          "group flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-left transition-all duration-150",
+          active ? "bg-leaf/10 ring-1 ring-inset ring-leaf/20" : "hover:bg-muted/50"
+        )}
+      >
+        <span className={cn("flex size-9 shrink-0 items-center justify-center rounded-lg", m.bg)}>
+          <IconDroplet className={cn("size-5", m.text)} strokeWidth={1.85} />
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className={cn("truncate text-sm font-semibold", active ? "text-foreground" : "text-foreground/80")}>
+            {item.displayName?.split(" (")[0] || item.name}
+          </p>
+          <p className="truncate text-[11px] capitalize text-muted-foreground">
+            {item.waterFlowType} flow · {item.setupComplexity} setup
+          </p>
+        </div>
+        {active && <span className="size-2 shrink-0 rounded-full bg-leaf" />}
+      </button>
+    )
+  }
+
   return (
     <div className="space-y-6">
       <Reveal duration={450}>
@@ -154,8 +182,8 @@ export default function SystemTypes() {
               <div>
                 <h1 className="font-heading text-2xl font-bold tracking-tight">Grow Systems</h1>
                 <p className="mt-1 text-sm text-muted-foreground">
-                  Compare hydroponic methods — flow type, pumps, risk, and the crops
-                  each system loves.
+                  Browse all hydroponic methods on the left — click any to see its
+                  full profile. No scrolling required.
                 </p>
               </div>
             </div>
@@ -166,19 +194,24 @@ export default function SystemTypes() {
         </div>
       </Reveal>
 
-      {loading ? (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {Array.from({ length: 6 }).map((_, i) => (
-            <SoilTypeCardSkeleton key={i} />
-          ))}
-        </div>
-      ) : (
-        <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-          {systemTypes.map((type) => (
-            <SystemTypeCard key={type.id} type={type} />
-          ))}
-        </div>
-      )}
+      <ResourceExplorer
+        items={systemTypes}
+        isLoading={loading}
+        skeletonCount={6}
+        renderListItem={renderListItem}
+        renderDetail={(item) => <SystemTypeCard type={item} />}
+        ListSkeleton={() => (
+          <div className="flex items-center gap-3 rounded-xl px-3 py-2.5">
+            <div className="size-9 animate-pulse rounded-lg bg-muted" />
+            <div className="flex-1 space-y-1.5">
+              <div className="h-3.5 w-24 animate-pulse rounded bg-muted" />
+              <div className="h-3 w-32 animate-pulse rounded bg-muted" />
+            </div>
+          </div>
+        )}
+        DetailSkeleton={() => <SoilTypeCardSkeleton />}
+        emptyState="No grow systems found."
+      />
     </div>
   )
 }
